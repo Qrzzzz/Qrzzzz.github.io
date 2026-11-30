@@ -130,6 +130,46 @@ test("links repository siblings at the pinned commit without importing outside d
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
+test("rewrites nested documentation links to repository-root files at the pinned commit", () => {
+  const { root, source, output, publicOutput } = fixture();
+  try {
+    mkdirSync(path.join(root, "public/licenses"), { recursive: true });
+    writeFileSync(path.join(root, "LICENSE"), "Repository license");
+    writeFileSync(path.join(root, "public/app-icon.png"), "image fixture");
+    writeFileSync(path.join(root, "public/licenses/THIRD-PARTY-NOTICES.txt"), "Third-party notices");
+    mkdirSync(path.join(source, "i18n"), { recursive: true });
+    writeFileSync(
+      path.join(source, "i18n/README.en.md"),
+      [
+        "# English documentation",
+        "",
+        "[License](../../LICENSE)",
+        "",
+        "![Application icon](../../public/app-icon.png)",
+        "",
+        "[Third-party notices](../../public/licenses/THIRD-PARTY-NOTICES.txt)",
+        ""
+      ].join("\n")
+    );
+
+    importLyricsCardDocs({
+      sourceRoot: source,
+      outputRoot: output,
+      publicOutputRoot: publicOutput,
+      commitSha: SHA,
+      importedAt: IMPORTED_AT
+    });
+
+    const page = readFileSync(path.join(output, "i18n/README.en/index.md"), "utf8");
+    assert.ok(page.includes(`${UPSTREAM_REPOSITORY}/blob/${SHA}/LICENSE`));
+    assert.ok(page.includes(`https://raw.githubusercontent.com/Qrzzzz/lyrics-card-generator/${SHA}/public/app-icon.png`));
+    assert.ok(page.includes(`${UPSTREAM_REPOSITORY}/blob/${SHA}/public/licenses/THIRD-PARTY-NOTICES.txt`));
+    assert.doesNotMatch(page, /href="\/projects\/lyrics-card-generator\/docs\/(?:LICENSE|public\/)/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("imports stable routes, links, assets and metadata", () => {
   const { root, source, output, publicOutput } = fixture();
   try {

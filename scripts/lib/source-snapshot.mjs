@@ -7,6 +7,13 @@ import { importProjectReadme, writeProjectReadmeManifest, MANIFEST_PATH } from "
 import { replaceStagedPaths, removeStage } from "./staged-output.mjs";
 
 export const SOURCE_LOCK = "sources.lock.json";
+export const LYRICS_SOURCE_SPARSE_PATHS = Object.freeze([
+  "/README.md",
+  "/docs/",
+  "/.github/",
+  "/LICENSE",
+  "/public/"
+]);
 export function validateImportedSources(manifest, sourcePaths) {
   const expected = new Set(sourcePaths.filter(source => source.toLowerCase() !== "docs/readme.md"));
   const actual = new Set([
@@ -73,7 +80,10 @@ export function syncProjectSnapshot(root, { refresh = false, lockFile = SOURCE_L
     if (git(["-C", cache, "remote", "get-url", "origin"]) !== expectedRemote) throw new Error(`Unexpected cache remote: ${cache}`);
     try { git(["-C", cache, "cat-file", "-e", `${entry.commit}^{commit}`]); }
     catch { git(["-C", cache, "fetch", "origin", entry.commit, "--depth", "1"]); }
-    git(["-C", cache, "sparse-checkout", "set", "--no-cone", "/README.md", ...(entry.slug === "lyrics-card-generator" ? ["/docs/", "/.github/"] : [`/${PROJECTS.find(p => p.slug === entry.slug).sourcePath}`])]);
+    const sparsePaths = entry.slug === "lyrics-card-generator"
+      ? LYRICS_SOURCE_SPARSE_PATHS
+      : ["/README.md", `/${PROJECTS.find(p => p.slug === entry.slug).sourcePath}`];
+    git(["-C", cache, "sparse-checkout", "set", "--no-cone", ...sparsePaths]);
     git(["-C", cache, "checkout", "--detach", "--force", entry.commit]);
     sources.set(entry.slug, cache);
   }
