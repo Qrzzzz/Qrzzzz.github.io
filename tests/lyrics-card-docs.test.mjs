@@ -201,7 +201,7 @@ test("retains the Web Lite entry when the upstream README no longer links it", (
     const readmePath = path.join(root, "README.md");
     const original = readFileSync(readmePath, "utf8");
     const withoutWebLite = original.replace(
-      '<a href="https://qrzzzz.github.io/lyrics-card-generator/">在线版</a> · ',
+      ' · <a href="https://qrzzzz.github.io/lyrics-card-generator/">在线版</a>',
       ""
     );
     assert.notEqual(withoutWebLite, original);
