@@ -637,7 +637,10 @@ function createResolver({ sourceRoot, sourcePath, commitSha, markdownBySource, d
       const repositoryFile = path.join(path.dirname(sourceRoot), ...repositoryPath.split("/"));
       if (resolved && !repositoryPath.startsWith("../") &&
           existsSync(repositoryFile) && statSync(repositoryFile).isFile()) {
-        destination.href = `${UPSTREAM_REPOSITORY}/blob/${commitSha}/${encodeRoutePath(repositoryPath)}${tail}`;
+        const isImage = /\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(repositoryPath);
+        destination.href = isImage
+          ? `https://raw.githubusercontent.com/Qrzzzz/lyrics-card-generator/${commitSha}/${encodeRoutePath(repositoryPath)}${tail}`
+          : `${UPSTREAM_REPOSITORY}/blob/${commitSha}/${encodeRoutePath(repositoryPath)}${tail}`;
         return joinDestination(destination);
       }
       errors.push(`${sourcePath}: 链接超出 docs/ 范围 ${originalHref}`);
