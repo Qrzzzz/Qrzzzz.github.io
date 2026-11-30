@@ -15,6 +15,7 @@ import path from "node:path";
 
 export const DOCS_ROUTE = "/projects/lyrics-card-generator/docs/";
 export const PROJECT_ROUTE = "/projects/lyrics-card-generator/";
+export const WEB_LITE_URL = "https://qrzzzz.github.io/lyrics-card-generator/";
 export const GENERATED_PROJECT_PAGE = "docs/projects/lyrics-card-generator/index.md";
 export const GENERATED_ROOT = "docs/projects/lyrics-card-generator/docs";
 export const GENERATED_PUBLIC_ROOT = "docs/public/projects/lyrics-card-generator/docs";
@@ -1010,8 +1011,14 @@ function importLyricsCardDocsInto({
     sourcePath: "README.md",
     language: "zh-CN"
   });
+  const projectNotices = [projectSyncNotice];
+  if (!adaptedProjectReadme.includes(WEB_LITE_URL)) {
+    projectNotices.push(
+      `<p class="project-web-lite-link"><strong>Web Lite 版：</strong><a href="${WEB_LITE_URL}">在线体验</a></p>`
+    );
+  }
   const projectPage = `${projectFrontmatter({ commitSha: resolvedSha })}\n\n${projectBreadcrumb()}\n\n` +
-    `${insertAfterFirstHeading(adaptedProjectReadme, projectSyncNotice).trim()}\n\n` +
+    `${insertAfterFirstHeading(adaptedProjectReadme, projectNotices.join("\n\n")).trim()}\n\n` +
     `${createSourceInfo({ commitSha: resolvedSha, importedAt })}\n`;
 
   if (errors.length) {

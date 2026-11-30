@@ -195,6 +195,35 @@ test("retains the retired Web Lite browser-support URL as a canonical compatibil
   }
 });
 
+test("retains the Web Lite entry when the upstream README no longer links it", () => {
+  const { root, source, output, publicOutput } = fixture();
+  try {
+    const readmePath = path.join(root, "README.md");
+    const original = readFileSync(readmePath, "utf8");
+    const withoutWebLite = original.replace(
+      '<a href="https://qrzzzz.github.io/lyrics-card-generator/">在线版</a> · ',
+      ""
+    );
+    assert.notEqual(withoutWebLite, original);
+    writeFileSync(readmePath, withoutWebLite);
+
+    importLyricsCardDocs({
+      sourceRoot: source,
+      outputRoot: output,
+      publicOutputRoot: publicOutput,
+      commitSha: SHA,
+      importedAt: IMPORTED_AT
+    });
+
+    const projectPage = readFileSync(path.join(path.dirname(output), "index.md"), "utf8");
+    assert.ok(projectPage.includes('class="project-web-lite-link"'));
+    assert.ok(projectPage.includes('href="https://qrzzzz.github.io/lyrics-card-generator/"'));
+    assert.ok(projectPage.includes(">在线体验</a>"));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("imports stable routes, links, assets and metadata", () => {
   const { root, source, output, publicOutput } = fixture();
   try {
