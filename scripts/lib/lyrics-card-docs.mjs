@@ -39,6 +39,11 @@ const COMPATIBILITY_ROUTES = [
     route: `${DOCS_ROUTE}v5.1.0-p0-implementation-plan/`,
     title: "v5.1.0 P0 implementation plan",
     targetRoute: `${DOCS_ROUTE}development.en/`
+  },
+  {
+    route: `${DOCS_ROUTE}web-lite-browser-support/`,
+    title: "Web Lite browser support",
+    targetRoute: `${DOCS_ROUTE}development.en/`
   }
 ];
 const LANGUAGE_NAMES = {

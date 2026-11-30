@@ -170,6 +170,31 @@ test("rewrites nested documentation links to repository-root files at the pinned
   }
 });
 
+test("retains the retired Web Lite browser-support URL as a canonical compatibility page", () => {
+  const { root, source, output, publicOutput } = fixture();
+  try {
+    writeFileSync(
+      path.join(source, "development.en.md"),
+      "# Development guide\n\nCurrent development and browser-testing instructions.\n"
+    );
+    const manifest = importLyricsCardDocs({
+      sourceRoot: source,
+      outputRoot: output,
+      publicOutputRoot: publicOutput,
+      commitSha: SHA,
+      importedAt: IMPORTED_AT
+    });
+    const route = "/projects/lyrics-card-generator/docs/web-lite-browser-support/";
+    assert.ok(manifest.routes.some(entry => entry.route === route && entry.source === null));
+    const page = readFileSync(path.join(output, "web-lite-browser-support/index.md"), "utf8");
+    assert.match(page, /compatibility page retained after the upstream document was retired/);
+    assert.ok(page.includes('href: "https://qrzzzz.github.io/projects/lyrics-card-generator/docs/development.en/"'));
+    assert.ok(page.includes("[the current documentation](/projects/lyrics-card-generator/docs/development.en/)"));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("imports stable routes, links, assets and metadata", () => {
   const { root, source, output, publicOutput } = fixture();
   try {
@@ -232,7 +257,8 @@ test("imports stable routes, links, assets and metadata", () => {
 
     for (const relative of [
       "testing/background-composition-v5.10.0/index.md",
-      "v5.1.0-p0-implementation-plan/index.md"
+      "v5.1.0-p0-implementation-plan/index.md",
+      "web-lite-browser-support/index.md"
     ]) {
       const compatibility = readFileSync(path.join(output, ...relative.split("/")), "utf8");
       assert.match(compatibility, /This URL is retained for compatibility\./);
