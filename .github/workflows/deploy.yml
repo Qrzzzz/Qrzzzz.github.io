@@ -12,8 +12,6 @@ on:
         required: false
         type: boolean
         default: true
-  repository_dispatch:
-    types: [lyrics-card-docs-updated, project-docs-updated]
   schedule:
     - cron: "23 3 * * *"
 
@@ -61,7 +59,7 @@ jobs:
       - name: Resolve and import source snapshot
         id: sources
         env:
-          REFRESH: ${{ github.event_name == 'schedule' || github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && inputs.refresh_sources) }}
+          REFRESH: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_sources) }}
         run: |
           if [ "$REFRESH" = "true" ]; then
             npm run docs:refresh
@@ -109,7 +107,7 @@ jobs:
           retention-days: 7
 
       - name: Commit validated source lock
-        if: steps.sources.outputs.publish == 'true' && (github.event_name == 'schedule' || github.event_name == 'repository_dispatch')
+        if: steps.sources.outputs.publish == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_sources))
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
