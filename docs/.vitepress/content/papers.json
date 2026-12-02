@@ -1,0 +1,46 @@
+[
+  {
+    "title": "Sharp Bounds on Total Domination and Mean Center Distance in Four-Cycle-Free Graphs",
+    "authors": [
+      "Qirui Zhu",
+      "Jiayuan Wang"
+    ],
+    "date": "2026-12-02",
+    "pdf": "/papers/sharp-bounds-total-domination-24724579.pdf",
+    "doi": "10.5281/zenodo.24724579",
+    "lang": "en"
+  },
+  {
+    "title": "Minc's zero-diagonal permanent conjecture at orders seven and eight",
+    "authors": [
+      "Qirui Zhu",
+      "Jiayuan Wang"
+    ],
+    "date": "2026-11-29",
+    "pdf": "/papers/minc-zero-diagonal-permanent-24632691.pdf",
+    "doi": "10.5281/zenodo.24632691",
+    "lang": "en"
+  },
+  {
+    "title": "The Exact Joint Spectral Envelope of the Second-Largest Adjacency and Laplacian Eigenvalues",
+    "authors": [
+      "Qirui Zhu",
+      "Jiayuan Wang"
+    ],
+    "date": "2026-11-28",
+    "pdf": "/papers/joint-spectral-envelope-24620192.pdf",
+    "doi": "10.5281/zenodo.24620192",
+    "lang": "en"
+  },
+  {
+    "title": "私人约定的边界与对抗自由——《第五人格》自定义“炸房”的玩法正当性",
+    "authors": [
+      "Cherry Z.",
+      "ChatGPT 6 Astra"
+    ],
+    "date": "2026-09-15",
+    "pdf": "/papers/identity-v-custom-room-legitimacy.pdf",
+    "details": "/notes/identity-v-custom-room-legitimacy.html",
+    "lang": "zh-CN"
+  }
+]
