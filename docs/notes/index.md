@@ -1,6 +1,6 @@
 ---
 title: Articles
-description: Essays and notes on technology, products, games, and other subjects under examination.
+description: Essays, notes, and research papers on technology, mathematics, products, and games.
 lang: en
 outline: false
 aside: false

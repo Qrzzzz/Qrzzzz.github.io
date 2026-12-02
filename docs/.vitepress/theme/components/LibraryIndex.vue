@@ -192,7 +192,6 @@ onBeforeUnmount(() => {
       <a href="/notes/">Articles</a>
       <a href="/prompt-collection/">Prompts</a>
       <a href="/excerpts/">Excerpts</a>
-      <a href="/papers/">Papers</a>
     </nav>
   </div>
 </template>

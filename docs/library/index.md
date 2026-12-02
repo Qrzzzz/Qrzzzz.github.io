@@ -11,6 +11,6 @@ pageType: index
 import LibraryIndex from "../.vitepress/theme/components/LibraryIndex.vue";
 </script>
 
-<CatalogHeader title="Library" description="Articles, prompts, excerpts, and research papers." />
+<CatalogHeader title="Library" description="Articles, prompts, and excerpts." />
 
 <LibraryIndex />

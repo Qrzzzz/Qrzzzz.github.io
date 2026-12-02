@@ -34,7 +34,7 @@ featured: false
 
 </ArticleHeader>
 
-[阅读 PDF](/papers/identity-v-custom-room-legitimacy.pdf) · <a href="/papers/identity-v-custom-room-legitimacy.pdf" download>下载 PDF</a> · [论文目录](/papers/)
+[阅读 PDF](/papers/identity-v-custom-room-legitimacy.pdf) · <a href="/papers/identity-v-custom-room-legitimacy.pdf" download>下载 PDF</a> · [文章目录](/notes/)
 
 
 ## 摘要
