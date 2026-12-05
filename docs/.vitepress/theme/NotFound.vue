@@ -82,7 +82,7 @@ onBeforeUnmount(() => {
           v-for="(digit, index) in '404'"
           :key="index"
           class="site-not-found__digit"
-          :class="{ 'site-not-found__digit--hollow': index === 1 }"
+          :class="{ 'site-not-found__digit--fading': index === 1 }"
         >
           {{ digit }}
         </span>
@@ -142,19 +142,18 @@ onBeforeUnmount(() => {
   transition-timing-function: linear, var(--site-ease), ease;
 }
 .site-not-found__digit:nth-child(1) {
-  transform: translateY(.02em) rotate(calc(-4.5deg + 1.4deg * var(--p)));
+  transform: translateY(.02em) rotate(calc(-3.5deg + 1.2deg * var(--p)));
 }
-.site-not-found__digit--hollow {
+.site-not-found__digit--fading {
   z-index: 1;
-  padding-inline: .04em;
-  font-style: italic;
-  color: color-mix(in srgb, var(--site-accent) calc(4% + 12% * var(--p)), transparent);
-  -webkit-text-stroke: 1.25px color-mix(in srgb, var(--site-accent) 82%, var(--site-text));
-  paint-order: stroke fill;
-  transform: translate(-.02em, -.09em) rotate(calc(5.8deg - 2.6deg * var(--p)));
+  padding-block: .06em;
+  margin-block: -.06em;
+  mask-image: linear-gradient(to bottom, #000 18%, rgb(0 0 0 / 58%) 54%, rgb(0 0 0 / 6%) 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 18%, rgb(0 0 0 / 58%) 54%, rgb(0 0 0 / 6%) 86%, transparent 100%);
+  transform: translate(-.015em, -.06em) rotate(calc(3.2deg - 1.4deg * var(--p)));
 }
 .site-not-found__digit:nth-child(3) {
-  transform: translate(-.04em, .11em) rotate(calc(-2.4deg + 1deg * var(--p)));
+  transform: translate(-.03em, .08em) rotate(calc(-2deg + .8deg * var(--p)));
 }
 h1 { margin: 0; font-family: "Newsreader", var(--site-font-reading); font-size: clamp(30px, 3.2vw, 42px); font-weight: 400; letter-spacing: -.025em; line-height: 1.2; }
 .site-not-found__links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; margin-block-start: 22px; }
@@ -181,7 +180,7 @@ h1 { margin: 0; font-family: "Newsreader", var(--site-font-reading); font-size: 
   .site-not-found__reading :deep(.home-poem:lang(en)) { font-size: 29px; }
 }
 @media (forced-colors: active) {
-  .site-not-found__digit--hollow { color: LinkText; -webkit-text-stroke: 0; }
+  .site-not-found__digit--fading { mask-image: none; -webkit-mask-image: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-not-found__digit,
