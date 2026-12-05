@@ -2,9 +2,9 @@
 .site-layout[data-page-kind="home"] .VPHome { margin-bottom: 0; }
 .site-layout[data-page-kind="home"] .VPFooter { display: none; }
 .home-page { width: min(100% - 96px, 1160px); margin-inline: auto; min-height: calc(100svh - var(--site-nav-height)); display: grid; grid-template-rows: 1fr auto; }
-.home-composition { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.1fr); align-items: center; gap: clamp(64px, 8vw, 128px); grid-template-rows: auto; align-content: start; padding: clamp(56px, 16svh, 172px) 0 clamp(40px, 5svh, 64px); }
-.home-composition > .home-poetry { grid-column: 2; grid-row: 1; align-self: start; }
-.home-composition > .home-actions { grid-column: 1; grid-row: 1; align-self: start; margin-top: clamp(18px, 4svh, 42px); }
+.home-composition { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.1fr); align-items: center; align-content: center; gap: clamp(64px, 8vw, 128px); grid-template-rows: auto; padding: clamp(24px, 4svh, 56px) 0 clamp(48px, 8svh, 96px); }
+.home-composition > .home-poetry { grid-column: 2; grid-row: 1; min-height: 240px; }
+.home-composition > .home-actions { grid-column: 1; grid-row: 1; }
 .home-actions { display: grid; gap: 72px; align-content: center; padding-left: 8%; padding-bottom: 0; }
 .home-entry { position: relative; z-index: 2; display: grid; grid-template-columns: auto 36px; align-content: center; gap: 2px 32px; width: max-content; min-height: 76px; transform-origin: left center; color: var(--site-text); text-decoration: none; transition: color 180ms ease; }
 .home-entry--library { transform: rotate(-3deg); }
@@ -37,7 +37,9 @@
 .home-entry__arrow { align-self: center; grid-column: 2; grid-row: 1 / 3; width: 36px; height: 24px; stroke-width: 1.3; transition: transform var(--site-motion-settle) var(--site-ease); }
 .home-entry:hover, .home-entry:focus-visible { color: var(--site-link); }
 .home-entry:is(:hover, :focus-visible) .home-entry__arrow { transform: translateX(6px); }
-.home-colophon { display: flex; gap: 28px; align-items: center; min-height: 78px; padding-block: 12px; color: var(--site-text-faint); font-size: var(--site-ui-meta-size); }
+.home-colophon { display: flex; justify-content: space-between; gap: 28px; align-items: center; min-height: 78px; padding-block: 12px; color: var(--site-text-faint); font-size: var(--site-ui-meta-size); }
+.home-colophon__links { display: flex; gap: 28px; align-items: center; }
+.home-colophon__meta { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
 .home-colophon a { display: flex; gap: 4px; align-items: center; min-height: 44px; }
 .home-colophon a:hover { color: var(--site-link); }
 .home-poetry { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
@@ -68,8 +70,8 @@
 }
 @media (max-width: 680px) {
   .home-page { width: calc(100% - 48px); }
-  .home-composition { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 40px; padding: 32px 0 28px; }
-  .home-composition > .home-poetry { grid-column: 1; grid-row: 2; margin-top: 0; padding-inline: 8px; }
+  .home-composition { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-items: start; align-content: start; gap: 40px; padding: 32px 0 28px; }
+  .home-composition > .home-poetry { grid-column: 1; grid-row: 2; min-height: 0; margin-top: 0; padding-inline: 8px; }
   .home-composition > .home-actions { grid-column: 1; grid-row: 1; margin-top: 0; }
   .home-poem { padding-inline-start: 14px; font-size: clamp(23px, 6.2vw, 28px); line-height: 1.65; }
   .home-poetry__progress { inset-inline-start: 0; }
@@ -84,7 +86,7 @@
 }
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 681px) {
   .home-composition { grid-template-rows: auto; padding-block: 32px; }
-  .home-composition > .home-actions { margin-top: 0; }
+  .home-composition > .home-poetry { min-height: 0; }
   .home-actions { gap: 40px; padding-bottom: 32px; }
   .home-poem { font-size: 24px; line-height: 1.5; }
   .home-poem:lang(en) { font-size: 30px; line-height: 1.28; }

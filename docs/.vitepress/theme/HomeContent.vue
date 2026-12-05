@@ -4,6 +4,7 @@ import { withBase } from "vitepress";
 import { data as libraryItems } from "../content/library.data";
 import { PROJECTS } from "../content/projects.mjs";
 import HomePoetry from "./HomePoetry.vue";
+import { sitePoems } from "./sitePoems.mjs";
 import VariableProximity from "./effects/VariableProximity.vue";
 import { prefetchPage as prefetchEntry } from "./prefetchPage";
 
@@ -28,8 +29,11 @@ import { prefetchPage as prefetchEntry } from "./prefetchPage";
       <HomePoetry />
     </section>
     <footer class="home-colophon">
-      <a href="https://github.com/Qrzzzz" target="_blank" rel="noopener noreferrer">GitHub <SiteIcon name="arrow-up-right" /></a>
-      <a :href="withBase('/docs/')">Docs <SiteIcon name="arrow-up-right" /></a>
+      <div class="home-colophon__links">
+        <a href="https://github.com/Qrzzzz" target="_blank" rel="noopener noreferrer">GitHub <SiteIcon name="arrow-up-right" /></a>
+        <a :href="withBase('/docs/')">Docs <SiteIcon name="arrow-up-right" /></a>
+      </div>
+      <span class="home-colophon__meta">{{ sitePoems.length }} poems</span>
     </footer>
   </div>
 </template>
