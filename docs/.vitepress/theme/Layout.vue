@@ -20,6 +20,8 @@ const { frontmatter, isDark, page } = useData();
 const router = useRouter();
 const HomeAsciiTrail = defineAsyncComponent(() => import("./HomeAsciiTrail.vue"));
 const clientReady = ref(false);
+const isScrolled = ref(false);
+function syncScrollState() { isScrolled.value = window.scrollY > 8; }
 
 type PageKind =
   | "not-found"
@@ -122,6 +124,8 @@ function clearExcerptTurn() { excerptTurn = undefined; }
 
 onMounted(() => {
   window.addEventListener("popstate", clearExcerptTurn);
+  window.addEventListener("scroll", syncScrollState, { passive: true });
+  syncScrollState();
   document.addEventListener("pointerover", prefetchPage, { passive: true });
   document.addEventListener("focusin", prefetchPage);
   document.addEventListener("touchstart", prefetchPage, { passive: true });
@@ -135,6 +139,7 @@ onMounted(() => {
 });
 watch([isDark, pageLanguage], syncDocumentMetadata, { flush: "sync" });
 watch(() => page.value.relativePath, () => nextTick(() => {
+  syncScrollState();
   syncDocumentMetadata();
   navigationAccessibility.sync();
   topNavigationMarker.sync();
@@ -142,6 +147,7 @@ watch(() => page.value.relativePath, () => nextTick(() => {
 }), { flush: "post" });
 onBeforeUnmount(() => {
   window.removeEventListener("popstate", clearExcerptTurn);
+  window.removeEventListener("scroll", syncScrollState);
   excerptAnimation?.cancel();
   document.removeEventListener("pointerover", prefetchPage);
   document.removeEventListener("focusin", prefetchPage);
@@ -158,6 +164,7 @@ onBeforeUnmount(() => {
     class="site-layout"
     :data-page-kind="pageKind"
     :data-page-language="pageLanguage"
+    :data-scrolled="isScrolled ? 'true' : undefined"
     @click.capture="captureExcerptTurn"
   >
     <SiteLoading @route-ready="animateExcerptTurn" />

@@ -2,7 +2,7 @@
 .site-layout[data-page-kind="home"] .VPHome { margin-bottom: 0; }
 .site-layout[data-page-kind="home"] .VPFooter { display: none; }
 .home-page { width: min(100% - 96px, 1160px); margin-inline: auto; min-height: calc(100svh - var(--site-nav-height)); display: grid; grid-template-rows: 1fr auto; }
-.home-composition { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.1fr); align-items: center; gap: clamp(64px, 8vw, 128px); grid-template-rows: auto; align-content: start; padding: clamp(72px, 24svh, 230px) 0 clamp(40px, 5svh, 64px); }
+.home-composition { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.1fr); align-items: center; gap: clamp(64px, 8vw, 128px); grid-template-rows: auto; align-content: start; padding: clamp(56px, 16svh, 172px) 0 clamp(40px, 5svh, 64px); }
 .home-composition > .home-poetry { grid-column: 2; grid-row: 1; align-self: start; }
 .home-composition > .home-actions { grid-column: 1; grid-row: 1; align-self: start; margin-top: clamp(18px, 4svh, 42px); }
 .home-actions { display: grid; gap: 72px; align-content: center; padding-left: 8%; padding-bottom: 0; }
@@ -30,7 +30,10 @@
   font-variation-settings: "wght" 650;
   background-size: 100% .42em;
 }
-.home-entry__count { font-family: var(--site-font-sans); font-size: var(--site-ui-meta-size); color: var(--site-text-muted); font-variant-numeric: tabular-nums; }
+.home-entry__count { display: inline-flex; align-items: center; gap: 8px; font-family: var(--site-font-sans); font-size: var(--site-ui-meta-size); letter-spacing: .06em; color: var(--site-text-muted); font-variant-numeric: tabular-nums; transition: color 180ms ease; }
+.home-entry__count::before { content: ""; width: 14px; height: 1px; background: var(--site-line-strong); transition: background-color 180ms ease, width 240ms var(--site-ease); }
+.home-entry:is(:hover, :focus-visible) .home-entry__count { color: var(--site-link); }
+.home-entry:is(:hover, :focus-visible) .home-entry__count::before { width: 20px; background: var(--site-link); }
 .home-entry__arrow { align-self: center; grid-column: 2; grid-row: 1 / 3; width: 36px; height: 24px; stroke-width: 1.3; transition: transform var(--site-motion-settle) var(--site-ease); }
 .home-entry:hover, .home-entry:focus-visible { color: var(--site-link); }
 .home-entry:is(:hover, :focus-visible) .home-entry__arrow { transform: translateX(6px); }
@@ -47,8 +50,11 @@
 .home-poetry__credit { margin: 0; font-size: var(--site-ui-meta-size); color: var(--site-text-muted); letter-spacing: .02em; }
 .home-poetry__credit a, .home-poetry__credit a:hover { color: var(--site-text); text-decoration: none; background: none; cursor: default; transition: none; }
 .home-poetry__credit a::after { display: none; }
+.home-poetry__progress { width: 100%; max-width: 140px; height: 1px; margin: 10px 0 6px; background: color-mix(in srgb, var(--site-line) 75%, transparent); overflow: hidden; }
+.home-poetry__progress-bar { display: block; width: 100%; height: 100%; background: color-mix(in srgb, var(--site-accent) 55%, transparent); transform: scaleX(0); transform-origin: left center; will-change: transform; }
 @media (min-width: 681px) {
-  .home-composition .home-poetry__credit { margin-inline-start: 14px; }
+  .home-composition .home-poetry__credit,
+  .home-composition .home-poetry__progress { margin-inline-start: 14px; }
 }
 .home-poetry__controls { display: flex; align-items: center; gap: 12px; height: 44px; margin-top: 4px; color: var(--site-text-muted); font-size: var(--site-ui-size); }
 .home-poetry__controls button { min-height: 44px; min-width: 44px; text-align: left; cursor: pointer; transition: color 160ms ease; }
@@ -86,4 +92,4 @@
   .home-colophon { min-height: 56px; padding-block: 6px; }
 }
 @media (max-width: 359px) { .home-page { width: calc(100% - 40px); } .home-composition > .home-poetry { padding-inline: 0; } }
-@media (prefers-reduced-motion: reduce) { .home-entry__arrow { transform: none !important; } .home-entry__name { transition: none; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .home-entry__arrow { transform: none !important; } .home-entry__name, .home-entry__count, .home-entry__count::before { transition: none; animation: none !important; } .home-poetry__progress { display: none; } }

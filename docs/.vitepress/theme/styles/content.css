@@ -121,11 +121,11 @@
 }
 
 .VPDocAsideOutline .outline-link:not(.active):is(:hover, :focus-visible) {
-  color: color-mix(in srgb, var(--site-link) 65%, white);
+  color: color-mix(in srgb, var(--site-link) 72%, var(--site-text));
 }
 
 .VPDocAsideOutline .outline-link:not(.active):is(:hover, :focus-visible)::before {
-  background: color-mix(in srgb, var(--site-accent) 45%, white);
+  background: color-mix(in srgb, var(--site-accent) 62%, transparent);
 }
 
 .back-to-top {

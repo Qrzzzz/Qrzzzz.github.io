@@ -183,3 +183,31 @@ test('all surfaces share uniquely identified works with model-specific attributi
   assert.equal(author.href, poem.url);
   player.destroy(); h.player.destroy();
 });
+
+test('poetry progress bar animates across the cycle, pauses with playback, and stops on reduced motion', () => {
+  const h = harness({ poems: homeCollection.items, cycleMs: 60000, shuffle: true });
+  const calls = [];
+  const progress = {
+    animate(frames, options) {
+      const state = { frames, options, paused: false, cancelled: false, pause() { this.paused = true; }, play() { this.paused = false; }, cancel() { this.cancelled = true; } };
+      calls.push(state);
+      return state;
+    }
+  };
+  const query = h.root.querySelector;
+  h.root.querySelector = selector => selector.includes('progress') ? progress : query(selector);
+  const player = createLoadingPoemPlayer({ root: h.root, poems: homeCollection.items, cycleMs: 60000, shuffle: true, random: () => 0 });
+  player.start();
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].options.duration, 60000);
+  assert.equal(calls[0].paused, false);
+  player.pause(true);
+  assert.equal(calls[0].paused, true);
+  player.pause(false);
+  assert.equal(calls[0].paused, false);
+  h.motion.matches = true;
+  h.motion.change();
+  assert.equal(calls[0].cancelled, true);
+  player.destroy();
+  h.player.destroy();
+});

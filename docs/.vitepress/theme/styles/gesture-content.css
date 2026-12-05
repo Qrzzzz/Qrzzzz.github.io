@@ -6,13 +6,14 @@
 .site-layout .VPDocFooter .pager-link .title { font-size: 15px; }
 .site-layout[data-page-kind="excerpt"] .VPDocFooter .pager-link:active { opacity: .75; }
 .site-layout :is(.library-result, .content-index-row, .hub-entry, .project-link-row, .project-link-card, .project-docs-card) { border-radius: 0; transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease; }
-.site-layout :is(.library-result, .content-index-row, .hub-entry):hover { background: transparent; }
+.site-layout :is(.library-result, .content-index-row, .hub-entry, .catalog-entry):is(:hover, :focus-visible) { background: color-mix(in srgb, var(--site-accent) 2.8%, transparent); }
 .site-layout .library-filter { position: relative; z-index: 1; padding: 9px 6px; border: 0; border-radius: 0; background: transparent; min-height: 44px; min-width: 44px; font-size: var(--site-ui-size); font-weight: 400; }
 .site-layout .library-toolbar__filters { position: relative; gap: 20px; }
-.site-layout .library-filter-marker { position: absolute; z-index: 2; top: 0; left: 0; width: 0; height: 1px; background: var(--site-link); opacity: 0; pointer-events: none; transform: translate3d(0, 0, 0); transition: transform 320ms var(--site-ease), width 320ms var(--site-ease), opacity 120ms ease; will-change: transform, width; }
+.site-layout .library-filter:not(.library-filter--active):is(:hover, :focus-visible) { color: var(--site-text); }
+.site-layout .library-filter-marker { position: absolute; z-index: 2; top: 0; left: 0; width: 0; height: 1.5px; background: var(--site-link); opacity: 0; pointer-events: none; transform: translate3d(0, 0, 0); transition: transform 320ms var(--site-ease), width 320ms var(--site-ease), opacity 120ms ease; will-change: transform, width; }
 .site-layout .library-filter-marker.is-ready { opacity: 1; }
 .site-layout .library-filter-marker.is-preparing { transition: none; }
-.site-layout .library-filter--active { color: var(--site-link); }
+.site-layout .library-filter--active { color: var(--site-link); font-weight: 500; }
 .site-layout .library-search input { border: 0; border-bottom: 1px solid var(--site-line); border-radius: 0; background: transparent; padding-inline: 0; box-shadow: none; }
 .site-layout .library-search input:focus { border-color: var(--site-link); }
 .site-layout .content-index-row::after { transition: transform var(--site-motion-settle) var(--site-ease); }
