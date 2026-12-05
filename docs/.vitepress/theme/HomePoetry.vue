@@ -83,11 +83,14 @@ onBeforeUnmount(() => {
     </div>
     <div class="home-poetry__footer" lang="en">
       <p class="home-poetry__credit">Words by <a class="poem-author" data-poem-author :href="initial.url" target="_blank" rel="noopener noreferrer">{{ initial.model }}</a></p>
+      <div class="home-poetry__progress" aria-hidden="true">
+        <span class="home-poetry__progress-bar" data-poem-progress />
+      </div>
       <div class="home-poetry__controls" aria-label="Poem controls">
         <template v-if="ready">
         <button type="button" :aria-pressed="paused" @click="togglePause">{{ paused ? "Resume" : "Pause" }}</button>
         <span aria-hidden="true">·</span>
-        <button type="button" @click="next">Next <SiteIcon name="arrow-up-right" /></button>
+        <button type="button" @click="next">Next <SiteIcon name="arrow-right" /></button>
         </template>
       </div>
     </div>

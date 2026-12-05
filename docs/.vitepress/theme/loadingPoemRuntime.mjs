@@ -12,12 +12,14 @@ export function createLoadingPoemPlayer({
   const ghost = root.querySelector('[data-poem-ghost]');
   const output = root.querySelector('[data-poem-text]');
   const author = root.querySelector('[data-poem-author]') ?? root.parentElement?.querySelector('[data-poem-author]');
+  const progress = root.querySelector('[data-poem-progress]') ?? root.parentElement?.querySelector('[data-poem-progress]');
   let timer;
   let task;
   let active = false;
   let disposed = false;
   let poem;
   let animations = [];
+  let progressAnimation;
   let startedAt = 0;
   let pausedAt = 0;
   let paused = false;
@@ -45,6 +47,19 @@ export function createLoadingPoemPlayer({
   function stopAnimations() {
     animations.forEach(animation => animation.cancel());
     animations = [];
+  }
+  function stopProgress() {
+    progressAnimation?.cancel();
+    progressAnimation = undefined;
+  }
+  function startProgress() {
+    stopProgress();
+    if (motion?.matches || !progress?.animate) return;
+    progressAnimation = progress.animate(
+      [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+      { duration: cycleMs, easing: 'linear', fill: 'forwards' }
+    );
+    if (suspended) progressAnimation.pause();
   }
   function animate(element, frames, options) {
     const animation = element.animate(frames, { ...options, fill: 'both' });
@@ -126,6 +141,7 @@ export function createLoadingPoemPlayer({
     phase('fading');
     // Freeze the current wave if Next is pressed mid-reveal; fade that exact pose.
     animations.forEach(animation => animation.pause());
+    progressAnimation?.pause();
     animate(output, [{ opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(3px)' }], { duration: 420, easing: 'ease-in' });
     if (author?.animate) animate(author, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in' });
     later(420, next);
@@ -162,6 +178,7 @@ export function createLoadingPoemPlayer({
     stopAnimations();
     ghost.textContent = poem.text;
     startedAt = suspended ? pausedAt : now();
+    startProgress();
     reveal();
   }
   function visibility() {
@@ -170,6 +187,7 @@ export function createLoadingPoemPlayer({
     if (shouldSuspend === suspended) return;
     suspended = shouldSuspend;
     animations.forEach(animation => suspended ? animation.pause() : animation.play());
+    if (progressAnimation) suspended ? progressAnimation.pause() : progressAnimation.play();
     if (suspended) {
       pausedAt = now();
       if (task) task.delay = Math.max(0, task.due - now());
@@ -185,6 +203,7 @@ export function createLoadingPoemPlayer({
     clear();
     const wasFading = root.dataset.phase === 'fading';
     stopAnimations();
+    if (motion?.matches) stopProgress();
     output.textContent = poem.text;
     if (wasFading) next();
     else hold();
@@ -215,6 +234,7 @@ export function createLoadingPoemPlayer({
       doc.removeEventListener('visibilitychange', visibility);
       motion?.removeEventListener('change', motionChange);
       stopAnimations();
+      stopProgress();
       phase('idle');
     }
   };
