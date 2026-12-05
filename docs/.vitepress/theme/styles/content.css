@@ -32,7 +32,7 @@
 }
 
 .VPContent {
-  background: var(--site-canvas);
+  background: transparent;
 }
 
 .VPDoc .container {

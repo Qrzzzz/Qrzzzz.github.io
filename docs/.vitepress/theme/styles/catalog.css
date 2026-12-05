@@ -57,6 +57,7 @@
 
 .vp-doc .library-stats {
   margin: 0 !important;
+  color: var(--site-text-faint);
   font-size: var(--site-ui-meta-size);
   line-height: 1.6;
 }

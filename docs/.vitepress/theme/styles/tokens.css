@@ -5,8 +5,10 @@
   --site-surface: #f6f8fa;
   --site-surface-subtle: #e4eaf0;
   --site-text: #172439;
-  --site-text-muted: #566580;
-  --site-text-faint: #596984;
+  --site-text-muted: #445470;
+  --site-text-faint: #5e6d87;
+  --site-atmosphere: radial-gradient(ellipse 78% 58% at 72% 14%, rgba(36, 62, 205, 0.032), transparent 72%), radial-gradient(ellipse 64% 50% at 18% 82%, rgba(23, 36, 57, 0.022), transparent 70%);
+  --site-paper-grain-opacity: 0.022;
   --site-line: #d2d9e2;
   --site-line-strong: #a3b1c5;
   --site-accent: #243ecd;
@@ -22,7 +24,7 @@
   --site-content-accent-soft: rgba(36, 62, 205, 0.09);
   --site-content-surface: #f6f8fa;
   --site-content-line: #d2d9e2;
-  --site-content-muted: #566580;
+  --site-content-muted: #445470;
   --site-emphasis-text: #243ecd;
   --site-inline-code-bg: color-mix(
     in srgb,
@@ -100,8 +102,10 @@
   --site-surface: #1d2844;
   --site-surface-subtle: #202d4b;
   --site-text: #f0f4ff;
-  --site-text-muted: #a6b0cd;
-  --site-text-faint: #a6b0cd;
+  --site-text-muted: #b4c0dc;
+  --site-text-faint: #8694b6;
+  --site-atmosphere: radial-gradient(ellipse 76% 56% at 72% 14%, rgba(167, 188, 255, 0.045), transparent 72%), radial-gradient(ellipse 64% 50% at 18% 84%, rgba(12, 18, 36, 0.28), transparent 70%);
+  --site-paper-grain-opacity: 0.028;
   --site-line: #303b58;
   --site-line-strong: #536487;
   --site-accent: #a7bcff;
@@ -112,7 +116,7 @@
   --site-content-accent-soft: rgba(167, 188, 255, 0.12);
   --site-content-surface: #1d2844;
   --site-content-line: #303b58;
-  --site-content-muted: #a6b0cd;
+  --site-content-muted: #b4c0dc;
   --site-emphasis-text: #c0ceff;
   --site-accent-hover: #d1dcff;
   --site-accent-soft: rgba(167, 188, 255, 0.07);
