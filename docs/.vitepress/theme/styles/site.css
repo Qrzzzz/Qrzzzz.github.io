@@ -1,7 +1,12 @@
 /* Site chrome and navigation. Home composition lives in home-poetry.css. */
 .site-layout { position: relative; min-height: 100svh; background: var(--site-canvas); isolation: isolate; }
-.site-layout[data-page-kind="home"] > .Layout { position: relative; z-index: 2; background: transparent; }
-.site-layout[data-page-kind="home"] .VPContent,
+.site-layout::before,
+.site-layout::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.site-layout::before { background: var(--site-atmosphere); }
+.site-layout::after { opacity: var(--site-paper-grain-opacity); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E"); background-size: 180px 180px; }
+@media print, (forced-colors: active) { .site-layout::before, .site-layout::after { display: none; } }
+.site-layout > .Layout { position: relative; z-index: 2; background: transparent; }
+.site-layout .VPContent,
 .site-layout[data-page-kind="home"] .VPHome { background: transparent; }
 .VPNavBar { background: color-mix(in srgb, var(--site-canvas) 86%, transparent) !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 0; }
 .VPNavBar::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--site-line); opacity: 0; pointer-events: none; transition: opacity var(--site-motion-short) ease; }
@@ -76,7 +81,7 @@ html.theme-is-switching .site-layout, html.theme-is-switching .VPNavBar {
 /* Document shell. */
 .site-layout .VPDoc { position: relative; }
 .VPFooter { border-top: 1px solid var(--site-line); background: var(--site-canvas); }
-.VPFooter .message, .VPFooter .copyright { color: var(--site-text-muted); font-family: var(--site-font-sans); font-size: var(--site-ui-meta-size); font-weight: 400; }
+.VPFooter .message, .VPFooter .copyright { color: var(--site-text-faint); font-family: var(--site-font-sans); font-size: var(--site-ui-meta-size); font-weight: 400; }
 .VPDocFooter .edit-info { gap: 12px; color: var(--site-text-faint); font-family: var(--site-font-sans); font-size: 12px; }
 .VPDocFooter .edit-link-button { min-height: 44px; color: var(--site-text-muted); font-size: var(--site-ui-size); font-weight: 400; }
 .VPDocFooter .edit-link-button:hover { color: var(--site-link); }
