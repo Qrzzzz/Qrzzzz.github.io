@@ -8,9 +8,28 @@
 .site-layout > .Layout { position: relative; z-index: 2; background: transparent; }
 .site-layout .VPContent,
 .site-layout[data-page-kind="home"] .VPHome { background: transparent; }
-.VPNavBar { background: color-mix(in srgb, var(--site-canvas) 86%, transparent) !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 0; }
-.VPNavBar::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--site-line); opacity: 0; pointer-events: none; transition: opacity var(--site-motion-short) ease; }
-.site-layout[data-scrolled="true"] .VPNavBar::after { opacity: 1; }
+.VPNavBar { background: transparent !important; border: 0; }
+.nav-progressive-blur { position: fixed; inset: 0 0 auto; z-index: 19; height: calc(var(--vp-nav-height) + 22px); opacity: 0; pointer-events: none; transition: opacity 220ms var(--site-ease); }
+.site-layout[data-scrolled="true"] .nav-progressive-blur { opacity: 1; }
+.nav-progressive-blur__layer,
+.nav-progressive-blur__tint { position: absolute; inset: 0; pointer-events: none; }
+.nav-progressive-blur__layer--1 { backdrop-filter: blur(.75px); -webkit-backdrop-filter: blur(.75px); mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%); }
+.nav-progressive-blur__layer--2 { backdrop-filter: blur(1.75px); -webkit-backdrop-filter: blur(1.75px); mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 86%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 86%); }
+.nav-progressive-blur__layer--3 { backdrop-filter: blur(3.5px); -webkit-backdrop-filter: blur(3.5px); mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 72%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 72%); }
+.nav-progressive-blur__layer--4 { backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); mask-image: linear-gradient(to bottom, #000 0%, #000 24%, transparent 56%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 24%, transparent 56%); }
+.nav-progressive-blur__layer--5 { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); mask-image: linear-gradient(to bottom, #000 0%, #000 12%, transparent 38%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 12%, transparent 38%); }
+.nav-progressive-blur__tint { background: linear-gradient(to bottom, color-mix(in srgb, var(--site-canvas) 88%, transparent) 0%, color-mix(in srgb, var(--site-canvas) 52%, transparent) 54%, transparent 100%); }
+@media (max-width: 959.98px) {
+  .nav-progressive-blur { height: 48px; }
+  .nav-progressive-blur__layer--2,
+  .nav-progressive-blur__layer--4 { display: none; }
+  .site-layout:has(.VPLocalNav:not(.empty)) .nav-progressive-blur { display: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .nav-progressive-blur__layer { display: none; }
+  .nav-progressive-blur__tint { background: linear-gradient(to bottom, var(--site-canvas) 0%, color-mix(in srgb, var(--site-canvas) 78%, transparent) 64%, transparent 100%); }
+}
+@media print, (forced-colors: active) { .nav-progressive-blur { display: none; } }
 .VPNavBar > .divider { display: none; }
 .VPNavBar .container { max-width: var(--site-max); }
 .VPNavBar .content { min-width: 0; }
