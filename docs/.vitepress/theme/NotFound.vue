@@ -82,7 +82,6 @@ onBeforeUnmount(() => {
           v-for="(digit, index) in '404'"
           :key="index"
           class="site-not-found__digit"
-          :class="{ 'site-not-found__digit--fading': index === 1 }"
         >
           {{ digit }}
         </span>
@@ -110,50 +109,48 @@ onBeforeUnmount(() => {
   min-height: calc(100svh - var(--site-nav-height));
   margin: 0 auto;
   padding: clamp(40px, 6svh, 80px) 0 clamp(56px, 9svh, 112px);
+  overflow: visible;
   color: var(--site-text);
 }
 .site-not-found__message,
-.site-not-found__reading { min-width: 0; }
+.site-not-found__reading { min-width: 0; overflow: visible; }
 .site-not-found__visual {
-  display: flex;
+  display: inline-flex;
   align-items: baseline;
-  width: max-content;
-  margin: 0 0 40px;
-  margin-inline-start: -.04em;
+  max-width: 100%;
+  padding: .14em .08em .18em;
+  margin: -.14em 0 24px -.1em;
+  overflow: visible;
   font-family: "Newsreader", var(--site-font-reading);
-  font-size: clamp(124px, 14.5vw, 196px);
+  font-size: clamp(120px, 14vw, 192px);
   font-weight: 300;
-  line-height: .88;
-  letter-spacing: -.055em;
+  line-height: .94;
+  letter-spacing: -.03em;
   user-select: none;
 }
 .site-not-found__digit {
   --p: 0;
   position: relative;
-  display: block;
+  display: inline-block;
+  overflow: visible;
+  transform-origin: center;
   font-variation-settings: "wght" calc(300 + 280 * var(--p)), "opsz" 72;
   transition:
     font-variation-settings 240ms var(--site-ease),
-    transform 320ms var(--site-ease),
-    color 240ms ease;
+    transform 320ms var(--site-ease);
 }
 .site-not-found__visual[data-proximity-active] .site-not-found__digit {
-  transition-duration: 90ms, 140ms, 140ms;
-  transition-timing-function: linear, var(--site-ease), ease;
+  transition-duration: 90ms, 140ms;
+  transition-timing-function: linear, var(--site-ease);
 }
 .site-not-found__digit:nth-child(1) {
-  transform: translateY(.02em) rotate(calc(-3.5deg + 1.2deg * var(--p)));
+  transform: translateY(.02em) rotate(calc(-3.5deg + 1.1deg * var(--p)));
 }
-.site-not-found__digit--fading {
-  z-index: 1;
-  padding-block: .06em;
-  margin-block: -.06em;
-  mask-image: linear-gradient(to bottom, #000 18%, rgb(0 0 0 / 58%) 54%, rgb(0 0 0 / 6%) 86%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 18%, rgb(0 0 0 / 58%) 54%, rgb(0 0 0 / 6%) 86%, transparent 100%);
-  transform: translate(-.015em, -.06em) rotate(calc(3.2deg - 1.4deg * var(--p)));
+.site-not-found__digit:nth-child(2) {
+  transform: translateY(-.055em) rotate(calc(2.5deg - 1deg * var(--p)));
 }
 .site-not-found__digit:nth-child(3) {
-  transform: translate(-.03em, .08em) rotate(calc(-2deg + .8deg * var(--p)));
+  transform: translateY(.075em) rotate(calc(-2deg + .8deg * var(--p)));
 }
 h1 { margin: 0; font-family: "Newsreader", var(--site-font-reading); font-size: clamp(30px, 3.2vw, 42px); font-weight: 400; letter-spacing: -.025em; line-height: 1.2; }
 .site-not-found__links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; margin-block-start: 22px; }
@@ -168,7 +165,7 @@ h1 { margin: 0; font-family: "Newsreader", var(--site-font-reading); font-size: 
 
 @media (max-width: 767.98px) {
   .site-not-found { grid-template-columns: minmax(0, 1fr); gap: 64px; width: calc(100% - 48px); min-height: 0; padding: 40px 0 64px; }
-  .site-not-found__visual { margin-block: 0 32px; font-size: clamp(112px, 26vw, 160px); }
+  .site-not-found__visual { margin-block: -.14em 18px; font-size: clamp(96px, 24vw, 152px); }
   .site-not-found__reading { padding: 0; }
   .site-not-found__reading :deep(.home-poem) { font-size: 25px; }
   .site-not-found__reading :deep(.home-poem:lang(en)) { font-size: 32px; }
@@ -178,9 +175,6 @@ h1 { margin: 0; font-family: "Newsreader", var(--site-font-reading); font-size: 
   .site-not-found__links { column-gap: 18px; }
   .site-not-found__reading :deep(.home-poem) { font-size: 23px; }
   .site-not-found__reading :deep(.home-poem:lang(en)) { font-size: 29px; }
-}
-@media (forced-colors: active) {
-  .site-not-found__digit--fading { mask-image: none; -webkit-mask-image: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-not-found__digit,
