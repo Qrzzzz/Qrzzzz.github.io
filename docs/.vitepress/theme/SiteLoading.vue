@@ -122,21 +122,23 @@ onBeforeUnmount(() => {
     lang="en"
   >
     <div class="site-loading__composition" aria-hidden="true">
-      <div class="site-loading__heading">
-        <div class="site-loading__title">
-          <span v-for="(letter, index) in 'loading'" :key="index" :style="{ '--letter': index }">{{ letter }}</span>
-        </div>
-      </div>
-      <div class="site-loading__poem-stage">
-        <div ref="poemRoot" class="site-loading__poem" data-poem-player data-allow-mismatch>
-          <div class="site-loading__poem-copy">
-            <div class="site-loading__progress" aria-hidden="true">
-              <span class="site-loading__progress-bar" data-poem-progress />
-            </div>
-            <div class="site-loading__poem-ghost" data-poem-ghost></div>
-            <div class="site-loading__poem-live"><span data-poem-text></span></div>
+      <div class="site-loading__body">
+        <div class="site-loading__heading">
+          <div class="site-loading__title">
+            <span v-for="(letter, index) in 'loading'" :key="index" :style="{ '--letter': index }">{{ letter }}</span>
           </div>
-          <p class="site-loading__attribution" lang="en">Words by <a data-poem-author href="https://openai.com/index/gpt-6-astra/" target="_blank" rel="noopener noreferrer" tabindex="-1">GPT-6 Astra</a></p>
+        </div>
+        <div class="site-loading__poem-stage">
+          <div ref="poemRoot" class="site-loading__poem" data-poem-player data-allow-mismatch>
+            <div class="site-loading__poem-copy">
+              <div class="site-loading__progress" aria-hidden="true">
+                <span class="site-loading__progress-bar" data-poem-progress />
+              </div>
+              <div class="site-loading__poem-ghost" data-poem-ghost></div>
+              <div class="site-loading__poem-live"><span data-poem-text></span></div>
+            </div>
+            <p class="site-loading__attribution" lang="en">Words by <a data-poem-author href="https://openai.com/index/gpt-6-astra/" target="_blank" rel="noopener noreferrer" tabindex="-1">GPT-6 Astra</a></p>
+          </div>
         </div>
       </div>
     </div>
@@ -199,28 +201,44 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 40px;
-  width: min(100% - 96px, 640px);
+  width: min(100% - 96px, 680px);
   height: 100%;
   margin-inline: auto;
   padding-block: 40px 132px;
 }
+.site-loading__body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  min-width: 0;
+}
 .site-loading__heading {
   flex: 0 0 auto;
+  padding-block-start: 4px;
+  overflow: visible;
 }
 .site-loading__title {
-  display: flex;
-  justify-content: flex-start;
+  --loading-shift: translateX(-2px);
+  display: inline-flex;
+  align-items: center;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  overflow: visible;
   font-family: var(--site-font-mono);
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.3;
-  letter-spacing: .08em;
+  letter-spacing: .12em;
+  color: var(--site-text-faint);
 }
 .site-loading__title span {
   display: inline-block;
-  animation: loading-letter 2.6s ease-in-out infinite;
-  animation-delay: calc(var(--letter) * 90ms);
+  font-variation-settings: "wght" 300;
+  opacity: .32;
+  will-change: transform, opacity;
+  animation: loading-letter 1.8s cubic-bezier(.35, 0, .25, 1) infinite;
+  animation-delay: calc(var(--letter) * 100ms);
 }
 .site-loading__poem-stage {
   display: flex;
@@ -296,12 +314,29 @@ onBeforeUnmount(() => {
 }
 .site-loading__attribution a, .site-loading__attribution a:hover { color: var(--site-text); text-decoration: none; background: none; cursor: default; pointer-events: auto; }
 @keyframes loading-letter {
-  0%, 60%, 100% { opacity: .7; transform: translateY(0); }
-  30% { opacity: 1; transform: translateY(-1px); }
+  0%, 58%, 100% {
+    opacity: .32;
+    color: var(--site-text-faint);
+    font-variation-settings: "wght" 300;
+    transform: none;
+  }
+  26% {
+    opacity: 1;
+    color: var(--site-accent);
+    font-variation-settings: "wght" 700;
+    transform: var(--loading-shift);
+  }
 }
 @media (max-width: 680px) {
-  .site-loading__composition { width: calc(100% - 64px); gap: 28px; }
-  .site-loading__title { font-size: 12px; }
+  .site-loading__composition { width: calc(100% - 64px); }
+  .site-loading__body { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .site-loading__heading { padding-block-start: 0; padding-inline-start: 14px; }
+  .site-loading__title {
+    --loading-shift: translateY(-2px);
+    writing-mode: horizontal-tb;
+    font-size: 12px;
+    letter-spacing: .1em;
+  }
   .site-loading__poem-stage {
     font-size: clamp(22px, 6.9vw, 28px);
   }
@@ -322,7 +357,7 @@ onBeforeUnmount(() => {
 }
 @media (prefers-reduced-motion: reduce) {
   .site-loading-enter-active, .site-loading-leave-active { transition: none; }
-  .site-loading__title span { animation: none; }
+  .site-loading__title span { animation: none; opacity: .85; color: var(--site-text-faint); font-variation-settings: "wght" 400; transform: none; }
   .site-loading__recovery { transition: none !important; }
   .site-loading__progress { display: none; }
 }
