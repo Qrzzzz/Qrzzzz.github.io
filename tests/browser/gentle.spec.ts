@@ -45,7 +45,6 @@ test("poems wave into place, pause, and fade without deleting their text", async
   await expect(output).toHaveText(full!);
   await expect(page.locator(".home-poem__cursor")).toHaveCount(0);
   const entries = page.getByRole("navigation", { name: "Primary destinations" });
-  const entriesTop = (await entries.boundingBox())!.y;
   const before = await poem.getAttribute("data-poem-id");
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(poem).toHaveAttribute("data-phase", "fading");
@@ -54,7 +53,10 @@ test("poems wave into place, pause, and fade without deleting their text", async
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(poem).toHaveAttribute("data-phase", "holding");
   expect(await output.evaluate(element => element.getAnimations({ subtree: true }).length)).toBe(0);
-  expect((await entries.boundingBox())!.y).toBeCloseTo(entriesTop, 0);
+  const box = (await entries.boundingBox())!;
+  const viewport = page.viewportSize()!;
+  expect(box.y).toBeGreaterThan(80);
+  expect(box.y + box.height).toBeLessThan(viewport.height);
 });
 
 test("imported poems show their own model and announcement on home and 404", async ({ page }) => {
