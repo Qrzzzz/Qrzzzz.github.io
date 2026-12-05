@@ -171,6 +171,16 @@ onBeforeUnmount(() => {
     <HomeAsciiTrail v-if="clientReady && pageKind === 'home'" />
 
     <Layout>
+      <template #layout-top>
+        <div class="nav-progressive-blur" aria-hidden="true">
+          <span class="nav-progressive-blur__layer nav-progressive-blur__layer--1" />
+          <span class="nav-progressive-blur__layer nav-progressive-blur__layer--2" />
+          <span class="nav-progressive-blur__layer nav-progressive-blur__layer--3" />
+          <span class="nav-progressive-blur__layer nav-progressive-blur__layer--4" />
+          <span class="nav-progressive-blur__layer nav-progressive-blur__layer--5" />
+          <span class="nav-progressive-blur__tint" />
+        </div>
+      </template>
       <template #nav-bar-title-after>
         <VariableProximity label="Cherry Chu" :radius="90" />
       </template>
