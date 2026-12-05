@@ -75,6 +75,9 @@ onBeforeUnmount(() => {
 <template>
   <section class="home-poetry" :aria-label="label" :data-poem-count="poems.length">
     <div ref="root" class="home-poem" :lang="initial.lang" :data-form="initial.form" data-home-poem>
+      <div class="home-poetry__progress" aria-hidden="true">
+        <span class="home-poetry__progress-bar" data-poem-progress />
+      </div>
       <div class="home-poem__copy" aria-hidden="true">
         <div class="home-poem__ghost" data-poem-ghost>{{ initial.text }}</div>
         <div class="home-poem__live"><span data-poem-text>{{ initial.text }}</span></div>
@@ -83,9 +86,6 @@ onBeforeUnmount(() => {
     </div>
     <div class="home-poetry__footer" lang="en">
       <p class="home-poetry__credit">Words by <a class="poem-author" data-poem-author :href="initial.url" target="_blank" rel="noopener noreferrer">{{ initial.model }}</a></p>
-      <div class="home-poetry__progress" aria-hidden="true">
-        <span class="home-poetry__progress-bar" data-poem-progress />
-      </div>
       <div class="home-poetry__controls" aria-label="Poem controls">
         <template v-if="ready">
         <button type="button" :aria-pressed="paused" @click="togglePause">{{ paused ? "Resume" : "Pause" }}</button>

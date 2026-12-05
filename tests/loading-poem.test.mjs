@@ -199,6 +199,7 @@ test('poetry progress bar animates across the cycle, pauses with playback, and s
   const player = createLoadingPoemPlayer({ root: h.root, poems: homeCollection.items, cycleMs: 60000, shuffle: true, random: () => 0 });
   player.start();
   assert.equal(calls.length, 1);
+  assert.deepEqual(calls[0].frames, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }]);
   assert.equal(calls[0].options.duration, 60000);
   assert.equal(calls[0].paused, false);
   player.pause(true);

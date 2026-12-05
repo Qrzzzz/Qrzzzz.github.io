@@ -56,7 +56,7 @@ export function createLoadingPoemPlayer({
     stopProgress();
     if (motion?.matches || !progress?.animate) return;
     progressAnimation = progress.animate(
-      [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+      [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }],
       { duration: cycleMs, easing: 'linear', fill: 'forwards' }
     );
     if (suspended) progressAnimation.pause();
@@ -144,6 +144,7 @@ export function createLoadingPoemPlayer({
     progressAnimation?.pause();
     animate(output, [{ opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(3px)' }], { duration: 420, easing: 'ease-in' });
     if (author?.animate) animate(author, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in' });
+    if (progress?.animate) animate(progress, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in' });
     later(420, next);
   }
   function next() {
