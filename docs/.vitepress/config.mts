@@ -317,11 +317,6 @@ export default defineConfig({
       text: "Edit this page"
     },
 
-    footer: {
-      message: '<a href="/about">Cherry Chu</a>',
-      copyright: "© 2026 Qrzzzz"
-    },
-
     darkModeSwitchLabel: "Appearance",
     lightModeSwitchTitle: "Switch to light theme",
     darkModeSwitchTitle: "Switch to dark theme",
