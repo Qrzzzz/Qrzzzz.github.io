@@ -99,8 +99,6 @@ html.theme-is-switching .site-layout, html.theme-is-switching .VPNavBar {
 
 /* Document shell. */
 .site-layout .VPDoc { position: relative; }
-.VPFooter { border-top: 1px solid var(--site-line); background: var(--site-canvas); }
-.VPFooter .message, .VPFooter .copyright { color: var(--site-text-faint); font-family: var(--site-font-sans); font-size: var(--site-ui-meta-size); font-weight: 400; }
 .VPDocFooter .edit-info { gap: 12px; color: var(--site-text-faint); font-family: var(--site-font-sans); font-size: 12px; }
 .VPDocFooter .edit-link-button { min-height: 44px; color: var(--site-text-muted); font-size: var(--site-ui-size); font-weight: 400; }
 .VPDocFooter .edit-link-button:hover { color: var(--site-link); }

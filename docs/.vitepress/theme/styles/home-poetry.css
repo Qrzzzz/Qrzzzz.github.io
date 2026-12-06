@@ -1,6 +1,5 @@
 /* Poetry and staggered destinations make the composition; all content stays in flow. */
 .site-layout[data-page-kind="home"] .VPHome { margin-bottom: 0; }
-.site-layout[data-page-kind="home"] .VPFooter { display: none; }
 .home-page { width: min(100% - 96px, 1160px); margin-inline: auto; min-height: calc(100svh - var(--site-nav-height)); display: grid; grid-template-rows: 1fr auto; }
 .home-composition { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.1fr); align-items: center; align-content: center; gap: clamp(64px, 8vw, 128px); grid-template-rows: auto; padding: clamp(24px, 4svh, 56px) 0 clamp(48px, 8svh, 96px); }
 .home-composition > .home-poetry { grid-column: 2; grid-row: 1; min-height: 240px; }
