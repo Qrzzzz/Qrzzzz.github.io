@@ -3,6 +3,7 @@ import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, r
 import { useData, useRouter } from "vitepress";
 import { createNavigationAccessibility } from "./navigationAccessibility";
 import { createTopNavigationMarker } from "./topNavigationMarker";
+import { createRailMarker } from "./railMarker";
 import { createHeadingMarker } from "./effects/headingMarker";
 import { createRandomFeedback } from "./effects/randomFeedback";
 import DefaultTheme from "vitepress/theme-without-fonts";
@@ -87,6 +88,16 @@ function syncDocumentMetadata() {
 
 const navigationAccessibility = createNavigationAccessibility();
 const topNavigationMarker = createTopNavigationMarker();
+const outlineRailMarker = createRailMarker({
+  containerSelector: ".VPDocAside .content",
+  linkSelector: ".outline-link",
+  activeSelector: ".outline-link.active"
+});
+const sidebarRailMarker = createRailMarker({
+  containerSelector: ".VPSidebar .nav",
+  linkSelector: ".VPSidebarItem .link",
+  activeSelector: ".VPSidebarItem.is-active > .item > .link"
+});
 const headingMarker = createHeadingMarker();
 const randomFeedback = createRandomFeedback();
 let excerptTurn: { path: string; direction: number } | undefined;
@@ -134,6 +145,8 @@ onMounted(() => {
   nextTick(syncDocumentMetadata);
   navigationAccessibility.mount();
   topNavigationMarker.mount();
+  outlineRailMarker.mount();
+  sidebarRailMarker.mount();
   headingMarker.mount();
   randomFeedback.mount();
 });
@@ -143,6 +156,8 @@ watch(() => page.value.relativePath, () => nextTick(() => {
   syncDocumentMetadata();
   navigationAccessibility.sync();
   topNavigationMarker.sync();
+  outlineRailMarker.sync();
+  sidebarRailMarker.sync();
   headingMarker.sync();
 }), { flush: "post" });
 onBeforeUnmount(() => {
@@ -154,6 +169,8 @@ onBeforeUnmount(() => {
   document.removeEventListener("touchstart", prefetchPage);
   navigationAccessibility.destroy();
   topNavigationMarker.destroy();
+  outlineRailMarker.destroy();
+  sidebarRailMarker.destroy();
   headingMarker.destroy();
   randomFeedback.destroy();
 });
