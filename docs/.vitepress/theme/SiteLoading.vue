@@ -210,12 +210,12 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  gap: 14px;
+  gap: 16px;
   min-width: 0;
 }
 .site-loading__heading {
   flex: 0 0 auto;
-  padding-block-start: 4px;
+  padding-block-start: 6px;
   overflow: visible;
 }
 .site-loading__title {
@@ -225,16 +225,16 @@ onBeforeUnmount(() => {
   writing-mode: vertical-rl;
   text-orientation: mixed;
   overflow: visible;
-  font-family: var(--site-font-mono);
-  font-size: 12px;
+  font-family: "Newsreader", var(--site-font-reading);
+  font-size: clamp(16px, 1.35vw, 20px);
   font-weight: 300;
-  line-height: 1.3;
-  letter-spacing: .12em;
+  line-height: 1.2;
+  letter-spacing: .06em;
   color: var(--site-text-faint);
 }
 .site-loading__title span {
   display: inline-block;
-  font-variation-settings: "wght" 300;
+  font-variation-settings: "wght" 320, "opsz" 24;
   opacity: .32;
   will-change: transform, opacity;
   animation: loading-letter 1.8s cubic-bezier(.35, 0, .25, 1) infinite;
@@ -317,25 +317,25 @@ onBeforeUnmount(() => {
   0%, 58%, 100% {
     opacity: .32;
     color: var(--site-text-faint);
-    font-variation-settings: "wght" 300;
+    font-variation-settings: "wght" 320, "opsz" 24;
     transform: none;
   }
   26% {
     opacity: 1;
     color: var(--site-accent);
-    font-variation-settings: "wght" 700;
+    font-variation-settings: "wght" 680, "opsz" 24;
     transform: var(--loading-shift);
   }
 }
 @media (max-width: 680px) {
   .site-loading__composition { width: calc(100% - 64px); }
-  .site-loading__body { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .site-loading__body { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .site-loading__heading { padding-block-start: 0; padding-inline-start: 14px; }
   .site-loading__title {
     --loading-shift: translateY(-2px);
     writing-mode: horizontal-tb;
-    font-size: 12px;
-    letter-spacing: .1em;
+    font-size: 16px;
+    letter-spacing: .05em;
   }
   .site-loading__poem-stage {
     font-size: clamp(22px, 6.9vw, 28px);
@@ -357,7 +357,7 @@ onBeforeUnmount(() => {
 }
 @media (prefers-reduced-motion: reduce) {
   .site-loading-enter-active, .site-loading-leave-active { transition: none; }
-  .site-loading__title span { animation: none; opacity: .85; color: var(--site-text-faint); font-variation-settings: "wght" 400; transform: none; }
+  .site-loading__title span { animation: none; opacity: .85; color: var(--site-text-faint); font-variation-settings: "wght" 400, "opsz" 24; transform: none; }
   .site-loading__recovery { transition: none !important; }
   .site-loading__progress { display: none; }
 }
