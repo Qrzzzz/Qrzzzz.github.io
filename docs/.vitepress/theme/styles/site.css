@@ -80,12 +80,12 @@
 .VPLocalNav .container { min-height: 48px; }
 .VPLocalNav .menu, .VPLocalNav .outline { min-height: 48px; }
 .VPLocalNav .VPLocalNavOutlineDropdown > button { min-height: 44px; }
-.VPDocAsideOutline .outline-link { transition: color var(--site-motion-short); }
-.VPDocAsideOutline .outline-marker { background: var(--site-accent); transition: top 240ms var(--site-ease), height 240ms var(--site-ease), opacity 160ms; }
-.VPDocAsideOutline .outline-title { font-size: 12px; font-weight: 400; margin-bottom: 16px; }
-.VPDocAsideOutline .outline-link { font-size: var(--site-ui-size); line-height: 1.75; padding-block: 6px; }
+.VPDocAsideOutline .outline-link { transition: color var(--site-motion-short) ease, transform 220ms var(--site-ease); }
+.VPDocAsideOutline .outline-title { color: var(--site-text-faint); font-size: 12px; font-weight: 400; letter-spacing: .02em; margin-bottom: 14px; }
+.VPDocAsideOutline .outline-link { font-size: var(--site-ui-size); line-height: 1.7; padding-block: 5px; }
 .VPDocAsideOutline .outline-link.active { color: var(--site-link); }
-.VPDocAside .content { border-left-color: var(--site-line); }
+.VPDocAsideOutline .outline-link:is(:hover, :focus-visible) { transform: translateX(2px); }
+.VPDocAside .content { position: relative; border-left-color: var(--site-line); }
 .VPDocAside .outline-link:focus-visible, .VPSidebarItem .link:focus-visible { outline-offset: -2px; }
 
 /* Crossfade only the old snapshot: the new theme never disappears behind black. */
@@ -117,8 +117,8 @@ html.theme-is-switching .site-layout, html.theme-is-switching .VPNavBar {
    and hit area. Padding alone leaves an opaque layer over the first group. */
 @media (min-width: 960px) and (max-width: 1279.98px) {
   .site-layout .VPLocalNav.has-sidebar {
-    margin-left: var(--vp-sidebar-width);
-    width: calc(100% - var(--vp-sidebar-width));
+    margin-left: calc(max(32px, (100vw - var(--site-max)) / 2) + 216px);
+    width: calc(100% - max(32px, (100vw - var(--site-max)) / 2) - 216px);
     padding-left: 0;
   }
   .site-layout .VPLocalNav.has-sidebar .items { left: 32px; }

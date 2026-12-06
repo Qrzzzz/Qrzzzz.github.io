@@ -9,8 +9,18 @@
 .site-layout[data-page-kind] .VPDoc .content-container { max-width: none; margin-inline: 0; }
 
 @media (min-width: 960px) {
-  .site-layout .VPContent.has-sidebar { padding-left: var(--vp-sidebar-width); padding-right: 0; }
-  .site-layout .VPSidebar { width: var(--vp-sidebar-width); padding-left: 32px; }
+  .site-layout .VPContent.has-sidebar {
+    padding-left: calc(max(32px, (100vw - var(--site-max)) / 2) + 216px);
+    padding-right: 0;
+  }
+  .site-layout .VPSidebar {
+    left: max(32px, calc((100vw - var(--site-max)) / 2));
+    width: 192px;
+    padding: calc(var(--vp-nav-height) + 56px) 0 48px;
+    background: transparent;
+    border-right: 0;
+  }
+  .site-layout .VPSidebar .curtain { display: none; }
   .site-layout[data-page-kind] .VPContent .VPDoc.has-aside > .container {
     display: grid;
     grid-template-columns: minmax(0, var(--site-reading)) 184px;
