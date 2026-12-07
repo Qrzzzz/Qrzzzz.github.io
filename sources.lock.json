@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "resolvedAt": "2026-12-06T12:06:25.124Z",
+  "resolvedAt": "2026-12-07T13:43:13.908Z",
   "sources": [
     {
       "slug": "lyrics-card-generator",
       "repository": "Qrzzzz/lyrics-card-generator",
-      "commit": "1a53b99af5499b0ef8a2fef5c4cd621f96932d2d"
+      "commit": "1fc1c5f0e04ae9e1e13c0fee807e43642ed4ddcd"
     },
     {
       "slug": "lexora",
