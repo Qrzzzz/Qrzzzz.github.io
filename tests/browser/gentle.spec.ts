@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { sitePoems } from "../../docs/.vitepress/theme/sitePoems.mjs";
 
 test("rapid Library filters settle without ghosts or inaccessible results", async ({ page }) => {
   await page.goto("/library/");
@@ -59,18 +60,23 @@ test("poems wave into place, pause, and fade without deleting their text", async
   expect(box.y + box.height).toBeLessThan(viewport.height);
 });
 
-test("imported poems show their own model and announcement on home and 404", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.addInitScript(() => { Math.random = () => .999999; });
-  for (const path of ["/", "/404.html"]) {
-    await page.goto(path);
-    await expect(page.locator("[data-home-poem]")).toHaveAttribute("data-poem-id", "contributed-150");
-    const author = page.locator(".home-poetry [data-poem-author]");
-    await expect(author).toHaveText("Gemini 4 Neon");
-    await expect(author).toHaveAttribute("href", "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/");
-    await expect(page.locator(".home-poem__live")).not.toBeEmpty();
-  }
-});
+for (const model of ["Gemini 4 Neon", "GPT-6.3 Astra"]) {
+  test(`${model} poems show the matching credit on home and 404`, async ({ page }) => {
+    const index = sitePoems.findIndex(poem => poem.model === model);
+    expect(index).toBeGreaterThanOrEqual(0);
+    const poem = sitePoems[index];
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.addInitScript(value => { Math.random = () => value; }, (index + .5) / sitePoems.length);
+    for (const path of ["/", "/404.html"]) {
+      await page.goto(path);
+      await expect(page.locator("[data-home-poem]")).toHaveAttribute("data-poem-id", String(poem.id));
+      const author = page.locator(".home-poetry [data-poem-author]");
+      await expect(author).toHaveText(model);
+      await expect(author).toHaveAttribute("href", poem.url);
+      await expect(page.locator(".home-poem__live")).toHaveText(poem.text);
+    }
+  });
+}
 
 test("slow loading recovery fades in without moving the poem on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
