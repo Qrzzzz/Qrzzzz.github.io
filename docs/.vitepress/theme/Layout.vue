@@ -14,6 +14,7 @@ import VariableProximity from "./effects/VariableProximity.vue";
 import NavActions from "./NavActions.vue";
 import NotFound from "./NotFound.vue";
 import SiteLoading from "./SiteLoading.vue";
+import { attachWrapArrow } from "./wrapArrow";
 import { prefetchPage } from "./prefetchPage";
 
 // VitePress copies the second sibling after its button. Keep that sequence intact.
@@ -27,10 +28,7 @@ onContentUpdated(() => {
     wrap.title = pageLanguage.value.startsWith("zh") ? "自动换行" : "Wrap lines";
     wrap.setAttribute("aria-label", wrap.title);
     wrap.setAttribute("aria-pressed", "false");
-    wrap.addEventListener("click", () => {
-      const enabled = wrap.getAttribute("aria-pressed") !== "true";
-      wrap.setAttribute("aria-pressed", String(enabled));
-    });
+    attachWrapArrow(wrap);
     copy.before(wrap);
   }
 });

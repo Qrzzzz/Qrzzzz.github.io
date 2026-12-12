@@ -130,32 +130,31 @@
   color: white;
   background: transparent;
 }
-.site-layout .vp-doc div[class*="language-"] > button.code-wrap[aria-pressed="true"] {
-  color: #a8c6ff;
-}
-.site-layout .vp-doc button.code-wrap[aria-pressed="true"]::before {
-  content: "";
-  position: absolute;
-  inset: auto 18px 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: currentColor;
+.code-wrap svg {
+  display: block;
+  margin: auto;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
 }
 .site-layout .vp-doc div[class*="language-"] > button.copy.copied::before {
   content: none;
 }
 .site-layout .vp-doc div[class*="language-"] > button.copy.copied {
-  color: #92e4c0;
   background: transparent;
 }
 @media (prefers-reduced-motion: no-preference) {
   .site-layout .vp-doc button.copy.copied::after {
-    animation: confirm-copy 380ms var(--site-ease);
+    animation: confirm-copy 180ms var(--site-ease);
   }
   @keyframes confirm-copy {
-    0% { clip-path: inset(0 100% 0 0); transform: scale(.76); }
-    65% { clip-path: inset(0); transform: scale(1.12); }
-    100% { clip-path: inset(0); transform: scale(1); }
+    from { opacity: .45; transform: scale(.85); }
+    to { opacity: 1; transform: scale(1); }
   }
 }
 .vp-doc div[class*="language-"] > .code-wrap[aria-pressed="true"] ~ pre :is(code, .line) {
