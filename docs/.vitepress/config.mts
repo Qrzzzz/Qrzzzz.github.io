@@ -102,7 +102,7 @@ export default defineConfig({
           themeColor.setAttribute("name", "theme-color");
           document.head.appendChild(themeColor);
         }
-        themeColor.setAttribute("content", isDark ? "#151d37" : "#eef2f3");
+        themeColor.setAttribute("content", isDark ? "#101a36" : "#eef1f2");
       })()`
     ],
     ["meta", { name: "color-scheme", content: "light dark" }],
@@ -137,6 +137,7 @@ export default defineConfig({
 
     pageData.frontmatter.head ??= [];
     pageData.frontmatter.head.push(
+      ["meta", { property: "og:image", content: "https://qrzzzz.github.io/share.png" }],
       ["meta", { property: "og:title", content: socialTitle }],
       ["meta", { property: "og:description", content: socialDescription }],
       ["meta", { property: "og:url", content: pageUrl }],
@@ -171,7 +172,7 @@ export default defineConfig({
           const themeColor = document.querySelector('meta[name="theme-color"]');
           themeColor?.setAttribute(
             "content",
-            document.documentElement.classList.contains("dark") ? "#151d37" : "#eef2f3"
+            document.documentElement.classList.contains("dark") ? "#101a36" : "#eef1f2"
           );
         })()`
       ]

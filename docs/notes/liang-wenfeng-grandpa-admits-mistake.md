@@ -2,6 +2,7 @@
 title: 梁文锋爷爷认错
 collection: library
 kind: article
+genre: Literature
 published: 2026-08-03
 updated: 2026-08-03
 status: stable

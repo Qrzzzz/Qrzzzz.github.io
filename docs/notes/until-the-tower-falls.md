@@ -2,6 +2,7 @@
 title: 直到大厦崩塌：关于“赢”的谎言
 collection: library
 kind: article
+genre: Essay
 published: 2026-07-12
 updated: 2026-07-20
 status: maintained

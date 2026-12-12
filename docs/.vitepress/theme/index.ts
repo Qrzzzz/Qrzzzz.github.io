@@ -1,5 +1,6 @@
 import DefaultTheme from "vitepress/theme-without-fonts";
 import type { Theme } from "vitepress";
+import PaperEdition from "./components/PaperEdition.vue";
 import Layout from "./Layout.vue";
 import CatalogHeader from "./components/CatalogHeader.vue";
 import ArticleHeader from "./components/ArticleHeader.vue";
@@ -12,6 +13,7 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
+    app.component("PaperEdition", PaperEdition);
     app.component("CatalogHeader", CatalogHeader);
     app.component("FadeContent", FadeContent);
     app.component("CatalogList", CatalogList);

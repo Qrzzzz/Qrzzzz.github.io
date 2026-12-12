@@ -10,6 +10,10 @@ export type LibraryItem = {
   kind: LibraryKind;
   title: string;
   displayTitle: string;
+  genre?: string;
+  authors?: string[];
+  lang?: string;
+  publicationStatus?: string;
   description?: string;
   published: string;
   updated: string;
@@ -100,6 +104,13 @@ export function normalizeLibraryItem(page: LibrarySourcePage): LibraryItem {
     displayTitle:
       frontmatter.kind === "excerpt" && preview ? preview : title,
     ...(description ? { description } : {}),
+    ...(frontmatter.kind === "article" ? {
+      genre: String(frontmatter.genre || "Article"),
+      authors: Array.isArray(frontmatter.authors) ? frontmatter.authors.map(String) : [],
+      lang: String(frontmatter.lang || "zh-CN"),
+      publicationStatus: frontmatter.revised === true ? "Revised" :
+        typeof frontmatter.publicationStatus === "string" ? frontmatter.publicationStatus : undefined
+    } : {}),
     published,
     updated,
     status: frontmatter.status,
@@ -135,6 +146,8 @@ export function matchesLibraryItem(item: LibraryItem, query: string) {
     item.description ?? "",
     item.kind,
     LIBRARY_KIND_LABELS[item.kind],
+    item.genre ?? "",
+    ...(item.authors ?? []),
     ...item.tags
   ]
     .join("\n")

@@ -2,6 +2,7 @@
 title: 山月记
 collection: library
 kind: article
+genre: Translation
 published: 2026-10-04
 updated: 2026-10-04
 status: maintained
@@ -503,6 +504,18 @@ featured: false
 <script setup>
 import { onMounted, onBeforeUnmount } from "vue";
 
+function prepareMarginNotes() {
+  for (const ref of document.querySelectorAll('[id^="translation-ref-"]')) {
+    const note = document.getElementById(ref.hash.slice(1));
+    if (!note || ref.nextElementSibling?.classList.contains("margin-note")) continue;
+    const preview = document.createElement("span");
+    preview.className = "margin-note";
+    preview.setAttribute("aria-hidden", "true");
+    preview.textContent = note.firstChild.textContent.trim();
+    ref.after(preview);
+  }
+}
+
 function openTranslationNotes() {
   const notes = document.getElementById("translation-notes");
   if (notes) notes.open = true;
@@ -515,6 +528,7 @@ function revealLinkedNote() {
 }
 
 onMounted(() => {
+  prepareMarginNotes();
   revealLinkedNote();
   window.addEventListener("hashchange", revealLinkedNote);
 });
@@ -528,4 +542,19 @@ onBeforeUnmount(() => {
 [id^="translation-ref-"] {
   scroll-margin-top: calc(var(--vp-nav-height) + 48px);
 }
+@media (min-width: 1300px) {
+  .vp-doc p:has(.margin-note) { position: relative; }
+  .vp-doc sup:has(.margin-note) { position: static; vertical-align: super; }
+  [id^="translation-ref-"]:is(:hover, :focus-visible) + .margin-note {
+    display: block;
+    position: absolute;
+    inset-inline-end: calc(100% + 22px);
+    width: min(195px, 50vw - 540px);
+    padding-inline-end: 16px;
+    border-inline-end: 1px solid var(--site-accent);
+    font: 14px/1.75 var(--site-font-reading);
+    color: var(--site-text-muted);
+  }
+}
+.margin-note { display: none; }
 </style>

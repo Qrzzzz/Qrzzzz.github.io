@@ -2,6 +2,7 @@
 title: 一个“低占有欲”公司的巨大野心
 collection: library
 kind: article
+genre: Commentary
 published: 2026-07-23
 updated: 2026-07-23
 status: maintained

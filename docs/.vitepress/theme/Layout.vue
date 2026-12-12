@@ -79,7 +79,7 @@ function syncDocumentMetadata() {
     'meta[name="theme-color"]'
   );
 
-  themeColor?.setAttribute("content", isDark.value ? "#151d37" : "#eef2f3");
+  themeColor?.setAttribute("content", isDark.value ? "#101a36" : "#eef1f2");
   const icon = document.querySelector<HTMLLinkElement>("[data-site-icon]");
   const iconPath = isDark.value ? icon?.dataset.dark : icon?.dataset.light;
   if (iconPath && icon?.getAttribute("href") !== iconPath) icon?.setAttribute("href", iconPath);
@@ -131,6 +131,41 @@ function animateExcerptTurn(to: string, hadLoading: boolean) {
   ], { duration: 200, easing: "ease-out" });
 }
 
+// Read the outgoing title before Vue replaces the page, then animate the real
+// destination after VitePress restores its scroll position.
+watch(() => page.value.relativePath, (to, from, onCleanup) => {
+  if (typeof window === "undefined" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const lists = ["notes/index.md", "library/index.md", "projects/index.md"];
+  const entering = lists.includes(from);
+  if (entering === lists.includes(to)) return;
+  const path = entering ? to : from;
+  if (!/^(notes|projects)\//.test(path)) return;
+  const url = "/" + path.replace(/index\.md$/, "").replace(/\.md$/, ".html");
+  const title = ".vp-doc h1";
+  const entry = 'a[href="' + CSS.escape(url) + '"] :is(.library-result__title,.catalog-entry__title)';
+  const source = document.querySelector(entering ? entry : title)?.getBoundingClientRect();
+  if (!source || source.bottom < 0 || source.top > innerHeight) return;
+  let animation: Animation | undefined;
+  let frame = requestAnimationFrame(() => {
+    frame = requestAnimationFrame(() => {
+      if (document.querySelector(".site-loading")) return;
+      const target = document.querySelector(entering ? title : entry);
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > innerHeight) return;
+      const scale = entering ? .62 : 1.35;
+      animation = target.animate([
+        { transformOrigin: "left top", transform: `translate(${source.left - rect.left}px, ${source.top - rect.top}px) scale(${scale})`, opacity: .6 },
+        { transformOrigin: "left top", transform: "none", opacity: 1 }
+      ], { duration: 460, easing: "cubic-bezier(.2,.7,.25,1)" });
+    });
+  });
+  onCleanup(() => {
+    cancelAnimationFrame(frame);
+    animation?.cancel();
+  });
+}, { flush: "pre" });
+
 function clearExcerptTurn() { excerptTurn = undefined; }
 
 onMounted(() => {
@@ -180,6 +215,7 @@ onBeforeUnmount(() => {
   <div
     class="site-layout"
     :data-page-kind="pageKind"
+    :data-paper="frontmatter.pdf ? 'true' : undefined"
     :data-page-language="pageLanguage"
     :data-scrolled="isScrolled ? 'true' : undefined"
     @click.capture="captureExcerptTurn"
@@ -206,6 +242,14 @@ onBeforeUnmount(() => {
       </template>
       <template #nav-bar-content-after>
         <NavActions />
+      </template>
+      <template #doc-after v-if="pageKind === 'article'">
+        <footer class="reading-end">
+          <a href="/notes/">← Articles</a>
+          <a :href="'https://github.com/Qrzzzz/Qrzzzz.github.io/commits/main/docs/' + page.relativePath">
+            {{ pageLanguage === 'en' ? 'Revision history' : '修订记录' }} ↗
+          </a>
+        </footer>
       </template>
       <template #doc-bottom>
         <BackToTop />

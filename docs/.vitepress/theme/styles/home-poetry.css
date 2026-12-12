@@ -53,8 +53,14 @@
 .home-poetry__credit a::after { display: none; }
 .home-poetry__progress { position: absolute; top: 0; bottom: 0; inset-inline-start: -18px; width: 1.5px; border-radius: 1px; background: color-mix(in srgb, var(--site-line) 72%, transparent); pointer-events: none; overflow: hidden; }
 .home-poetry__progress-bar { display: block; width: 100%; height: 100%; border-radius: 1px; background: color-mix(in srgb, var(--site-accent) 58%, transparent); transform: scaleY(0); transform-origin: top center; will-change: transform; }
-@media (min-width: 681px) {
-  .home-composition .home-poetry__credit { margin-inline-start: 14px; }
+@media (min-width: 1080px) {
+  .home-composition { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 0; }
+  .home-composition > .home-actions { grid-column: 2 / 7; padding: 0; }
+  .home-actions { grid-template-columns: subgrid; column-gap: 0; }
+  .home-entry--library { grid-column: 1 / -1; }
+  .home-entry--projects { grid-column: 2 / -1; margin-left: 0; }
+  .home-composition > .home-poetry { grid-column: 7 / -1; }
+  .site-layout[data-page-kind="home"] .VPNavBar .container { max-width: 1160px; }
 }
 .home-poetry__controls { display: flex; align-items: center; gap: 12px; height: 44px; margin-top: 4px; color: var(--site-text-muted); font-size: var(--site-ui-size); }
 .home-poetry__controls button { min-height: 44px; min-width: 44px; text-align: left; cursor: pointer; transition: color 160ms ease; }
@@ -75,7 +81,7 @@
   .home-poem { padding-inline-start: 14px; font-size: clamp(23px, 6.2vw, 28px); line-height: 1.65; }
   .home-poetry__progress { inset-inline-start: 0; }
   .home-poem:lang(en) { font-size: clamp(28px, 7.4vw, 34px); line-height: 1.32; }
-  .home-poetry__footer { margin-top: 22px; }
+  .home-poetry__footer { padding-inline-start: 14px; margin-top: 22px; }
   .home-poetry__credit { font-size: var(--site-ui-meta-size); }
   .home-actions { gap: 26px; padding: 0 4%; }
   .home-entry--projects { justify-self: end; margin: 0; }

@@ -154,7 +154,7 @@ onBeforeUnmount(() => {
           :aria-label="`Open ${item.displayTitle}`"
         >
           <span class="library-result__meta">
-            {{ LIBRARY_KIND_LABELS[item.kind] }}
+            {{ item.genre || LIBRARY_KIND_LABELS[item.kind] }}
             <span class="library-result__mobile-state">
               · {{ formatSiteDate(item.updated) }}<template v-if="item.status === 'archived'"> · {{ LIBRARY_STATUS_LABELS[item.status] }}</template>
             </span>
@@ -162,10 +162,12 @@ onBeforeUnmount(() => {
           <span class="library-result__content">
             <span
               class="library-result__title"
+              :lang="item.lang"
               :class="{ 'library-result__title--excerpt': item.kind === 'excerpt' }"
             >
               {{ item.displayTitle }}
             </span>
+            <span v-if="item.authors?.length" class="byline">{{ item.authors.join(" · ") }}</span>
             <span
               v-if="item.kind === 'prompt'"
               class="library-result__summary"

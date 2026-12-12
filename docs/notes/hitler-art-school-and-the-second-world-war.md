@@ -2,6 +2,7 @@
 title: 希特勒考上美院以后，二战还会发生吗？
 collection: library
 kind: article
+genre: Commentary
 published: 2026-10-11
 updated: 2026-10-11
 status: maintained

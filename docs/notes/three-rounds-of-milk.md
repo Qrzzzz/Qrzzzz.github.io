@@ -2,6 +2,7 @@
 title: 奶过三巡
 collection: library
 kind: article
+genre: Essay
 published: 2026-11-07
 updated: 2026-11-07
 status: stable

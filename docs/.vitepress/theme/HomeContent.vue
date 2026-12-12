@@ -30,6 +30,7 @@ import { prefetchPage as prefetchEntry } from "./prefetchPage";
     </section>
     <footer class="home-colophon">
       <div class="home-colophon__links">
+        <a class="monogram" href="/about.html#colophon" aria-label="Colophon"></a>
         <a href="https://github.com/Qrzzzz" target="_blank" rel="noopener noreferrer">GitHub <SiteIcon name="arrow-up-right" /></a>
         <a :href="withBase('/docs/')">Docs <SiteIcon name="arrow-up-right" /></a>
       </div>
