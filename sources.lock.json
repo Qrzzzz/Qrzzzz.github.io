@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "resolvedAt": "2026-12-09T16:56:08.999Z",
+  "resolvedAt": "2026-12-12T18:27:03.855Z",
   "sources": [
     {
       "slug": "lyrics-card-generator",
       "repository": "Qrzzzz/lyrics-card-generator",
-      "commit": "3cb2f01a9c3e5de442292f144cb119cb0b80dd36"
+      "commit": "d02de14fc0a0b447cfbae1941316b9f615921758"
     },
     {
       "slug": "lexora",
@@ -30,7 +30,7 @@
     {
       "slug": "bili-downloader",
       "repository": "Qrzzzz/bili-downloader",
-      "commit": "ef72fde6c138e51d681ad2724694c978fc3fe523"
+      "commit": "671426ec6e8123d34c75d6dd57242c26a92dd3cb"
     },
     {
       "slug": "aegis-vault-mobile",
