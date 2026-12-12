@@ -124,7 +124,6 @@ onBeforeUnmount(() => {
     <div class="site-loading__composition" aria-hidden="true">
       <div class="site-loading__body">
         <div class="site-loading__heading">
-          <span class="monogram" />
           <div class="site-loading__title">
             <span v-for="(letter, index) in 'loading'" :key="index" :style="{ '--letter': index }">{{ letter }}</span>
           </div>

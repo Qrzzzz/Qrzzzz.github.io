@@ -230,3 +230,30 @@ test("theme and language survive client navigation; tools keep their separate or
   await page.locator('.NavActions button[role="switch"]').click();
   await expect(icon).toHaveAttribute("href", "/favicon-light.png");
 });
+
+test("code wrapping keeps clipboard content and copy feedback inside the button", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/prompt-collection/chinese-wikipedia-entry-edit-review-assistant.html");
+  const block = page.locator('.vp-doc div[class*="language-"]').first();
+  const wrap = block.locator(".code-wrap");
+  const copy = block.locator("button.copy");
+  const pre = block.locator("pre");
+  const original = await pre.textContent();
+  const overflows = () => pre.evaluate(node => node.scrollWidth > node.clientWidth);
+  await expect(wrap).toHaveAttribute("aria-pressed", "false");
+  expect(await overflows()).toBe(true);
+  await wrap.click();
+  await expect(wrap).toHaveAttribute("aria-pressed", "true");
+  expect(await overflows()).toBe(false);
+  await copy.scrollIntoViewIfNeeded();
+  const bounds = await copy.boundingBox();
+  await copy.click();
+  await expect(copy).toHaveClass(/copied/);
+  expect(await copy.boundingBox()).toEqual(bounds);
+  expect(await copy.evaluate(node => getComputedStyle(node, "::before").content)).toBe("none");
+  const text = await page.evaluate(() => navigator.clipboard.readText());
+  expect(text.replaceAll("\r\n", "\n")).toBe(original);
+  await wrap.click();
+  expect(await overflows()).toBe(true);
+});

@@ -6,7 +6,7 @@
   border: 1px solid var(--site-line);
   border-radius: 8px;
   margin: 24px 0;
-  padding-top: 20px;
+  padding-top: 40px;
   background: var(--site-code-bg);
   box-shadow: 0 10px 30px 0 rgb(0 0 0 / 40%);
 }
@@ -15,8 +15,8 @@
   content: "";
   display: block;
   position: absolute;
-  top: 12px;
-  left: 12px;
+  top: 18px;
+  left: 18px;
   z-index: 1;
   width: 12px;
   height: 12px;
@@ -26,7 +26,7 @@
 }
 
 .vp-doc div[class*="language-"] pre {
-  padding-block: 24px;
+  padding-block: 12px 24px;
 }
 
 .vp-doc div[class*="language-"] > span.lang {
@@ -34,16 +34,16 @@
 }
 
 .vp-doc .line-numbers-wrapper {
-  padding-top: 40px;
+  padding-top: 52px;
   border-right: none;
 }
 
 .vp-doc .line-numbers-wrapper::after {
   content: "";
   position: absolute;
-  top: 40px;
+  top: 52px;
   right: 0;
-  height: calc(100% - 60px);
+  height: calc(100% - 76px);
   border-right: 1px solid var(--vp-code-block-divider-color);
 }
 
@@ -84,22 +84,13 @@
   border: 0;
   border-radius: 0;
   margin: 0;
-  padding-top: 0;
+  padding-top: 40px;
   box-shadow: none;
 }
 
 .vp-code-group div[class*="language-"].vp-adaptive-theme::before,
 .vp-code-group div[class*="language-"].vp-adaptive-theme.line-numbers-mode::before {
   display: none;
-}
-
-.vp-code-group .line-numbers-mode .line-numbers-wrapper {
-  padding-top: 20px;
-}
-
-.vp-code-group .line-numbers-mode .line-numbers-wrapper::after {
-  top: 24px;
-  height: calc(100% - 45px);
 }
 
 @media (max-width: 680px) {
@@ -110,4 +101,71 @@
   .vp-doc div[class*="language-"] code {
     padding-inline: 16px;
   }
+}
+
+/* The dots and both glyphs share a 24px centre line and symmetric insets. */
+.site-layout .vp-doc div[class*="language-"] > button.copy + span.lang {
+  top: 12px;
+  right: 98px;
+  line-height: 24px;
+  opacity: .62;
+}
+.site-layout .vp-doc div[class*="language-"] > :is(button.copy, button.code-wrap) {
+  position: absolute;
+  z-index: 3;
+  top: 4px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  color: #acb9d1;
+  background: transparent;
+  opacity: 1;
+  cursor: pointer;
+  transition: color var(--site-motion-short);
+}
+.site-layout .vp-doc div[class*="language-"] > button.code-wrap { right: 48px; }
+.site-layout .vp-doc div[class*="language-"] > :is(button.copy, button.code-wrap):is(:hover, :focus-visible) {
+  color: white;
+  background: transparent;
+}
+.site-layout .vp-doc div[class*="language-"] > button.code-wrap[aria-pressed="true"] {
+  color: #a8c6ff;
+}
+.site-layout .vp-doc button.code-wrap[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  inset: auto 18px 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.site-layout .vp-doc div[class*="language-"] > button.copy.copied::before {
+  content: none;
+}
+.site-layout .vp-doc div[class*="language-"] > button.copy.copied {
+  color: #92e4c0;
+  background: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-layout .vp-doc button.copy.copied::after {
+    animation: confirm-copy 380ms var(--site-ease);
+  }
+  @keyframes confirm-copy {
+    0% { clip-path: inset(0 100% 0 0); transform: scale(.76); }
+    65% { clip-path: inset(0); transform: scale(1.12); }
+    100% { clip-path: inset(0); transform: scale(1); }
+  }
+}
+.vp-doc div[class*="language-"] > .code-wrap[aria-pressed="true"] ~ pre :is(code, .line) {
+  width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.vp-doc .code-wrap[aria-pressed="true"] ~ .line-numbers-wrapper {
+  display: none;
+}
+.vp-doc div.line-numbers-mode:has(> .code-wrap[aria-pressed="true"]) {
+  padding-left: 0;
 }

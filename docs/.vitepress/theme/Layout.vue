@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { useData, useRouter } from "vitepress";
+import { onContentUpdated, useData, useRouter } from "vitepress";
 import { createNavigationAccessibility } from "./navigationAccessibility";
 import { createTopNavigationMarker } from "./topNavigationMarker";
 import { createRailMarker } from "./railMarker";
@@ -15,6 +15,25 @@ import NavActions from "./NavActions.vue";
 import NotFound from "./NotFound.vue";
 import SiteLoading from "./SiteLoading.vue";
 import { prefetchPage } from "./prefetchPage";
+
+// VitePress copies the second sibling after its button. Keep that sequence intact.
+onContentUpdated(() => {
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.vp-doc div[class*="language-"] > button.copy');
+  for (const copy of buttons) {
+    if (copy.previousElementSibling?.classList.contains("code-wrap")) continue;
+    const wrap = document.createElement("button");
+    wrap.type = "button";
+    wrap.className = "code-wrap";
+    wrap.title = pageLanguage.value.startsWith("zh") ? "自动换行" : "Wrap lines";
+    wrap.setAttribute("aria-label", wrap.title);
+    wrap.setAttribute("aria-pressed", "false");
+    wrap.addEventListener("click", () => {
+      const enabled = wrap.getAttribute("aria-pressed") !== "true";
+      wrap.setAttribute("aria-pressed", String(enabled));
+    });
+    copy.before(wrap);
+  }
+});
 
 const { Layout } = DefaultTheme;
 const { frontmatter, isDark, page } = useData();

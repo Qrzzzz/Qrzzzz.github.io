@@ -21,7 +21,7 @@ metadata, public routes and VitePress navigation remain the source of truth.
 - Home poetry uses the shared multi-model collection, shuffled without repeats until
   the bag is exhausted. A cycle counts 60 seconds from the start of revealing, then
   fades the whole poem before the next work. Sentence/verse layers reveal with damped traveling waves and blur; no typing or cursor remains. Both first-paint and client-navigation
-  loading overlays use the full 350-work collection from `sitePoems.mjs`, with the existing 30-second cycle and independent
+  loading overlays use the full 450-work collection from `sitePoems.mjs`, with the existing 30-second cycle and independent
   selection state. First-paint poems load from a content-hashed, cacheable collection.
 - The 404 reading column uses that same collection in its own shuffled bag and
   reuses HomePoetry's 60-second player, pause, selection and Next controls.

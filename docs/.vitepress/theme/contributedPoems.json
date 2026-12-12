@@ -748,5 +748,255 @@
     "model": "Gemini 4 Neon",
     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
     "text": "Welcome to a quiet corner of the web.\nNo fireworks, no countdown timers—only notes gathered at walking speed, small experiments kept alive, and a porch light left on in case you ever pass this way again."
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "门口的秤\n落了一夜雪。\n早起卖菜的人\n先称了称冬天。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "旧城拆到一半\n露出一面蓝墙。\n原来在四楼\n有人一直住在海边。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "夏日午后，\n电扇一圈圈地摇头。\n外婆问我还吃不吃西瓜，\n我替它点了头。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "雨歇空山小径分，\n一溪流去两溪闻。\n过桥忽觉衣衫冷，\n松上犹留昨夜云。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "On the night train\na man peels an orange.\nFor the next two tunnels\nwe all live in his kitchen."
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "山雨欲来时，父亲总要出去一趟，把院里几把椅子翻过来。后来家里只剩一把，他也照样郑重地给它翻个身。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "收音机里说\n海面风力七级。\n案板上一尾银鱼\n鳞片还在闪。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "洗衣绳垂得很低。\n两件小衬衣之间，\n一座山\n正慢慢晒干。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "Tuesday, 4 a.m.\nThe bakery window\nbegins to butter the street."
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "削铅笔的人走了。\n桌上留下一朵木头花，\n还抱着\n那一点黑色的心事。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "小舟横系荻花滩，\n独坐船头看水寒。\n月到中流无处泊，\n一篙撑碎满江山。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "The dog knows\nwhich stair will sing.\nHe skips it\non his way to the bed."
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "修伞的老人撑开一把黑伞，仰头看了很久。那天是晴天，他在找一颗极小的星。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "小满。\n青杏把枝条压到墙外，\n邻居家的孩子\n也有了收成。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "一页日历飘下楼去。\n扫街的人把星期三\n扫进一堆\n过期的梧桐叶里。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "Low tide.\nA bicycle stands\nknee-deep in its own rust."
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "清早，豆腐店门前\n排着四只白瓷碗。\n人都在对街\n看一棵铁树开花。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "走出电影院，\n街上刚下过雨。\n我等了一会儿，\n等街角升起字幕。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "旧书里夹着一张车票，终点那一栏已经淡了。检票员的小圆孔倒很清楚，透过去，正好读到一个“归”字。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "In the laundromat\na red mitten waves\nevery eleven seconds."
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "夜半闻人扫落花，\n推窗月色满邻家。\n声声却在空庭里，\n一树春风自拨沙。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "河堤上，一位姑娘\n给她的影子扎头发。\n橡皮筋含在嘴里，\n太阳也只好等她。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "把耳朵贴在门上，\n听见钥匙找锁眼。\n我六岁那年，\n幸福有一段前奏。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "First frost.\nEach blade of grass\nhas learned to write in white."
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "我把那封信写得太长。写到末尾，天已经亮了，只好把开头的“今晚”改成“昨夜”。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "一场大雾\n把对岸借走了。\n渡船回来，\n交还了几个行人。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "午睡醒来，\n桌上的桃子少了一只。\n空气里\n多了一只。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "The last bus leaves.\nUnder the shelter\na moth keeps its appointment\nwith the light."
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "回乡偶过旧书堂，\n门掩青苔半尺长。\n犹有当年窗下竹，\n越墙来写一行霜。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "小猫蹲在琴凳上。\n有人按下最低的音，\n它向地板底下\n看了一眼。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "春天从哪一天开始？修车铺的师傅说，大约是上星期四。那天来给自行车打气的人，忽然都带着孩子。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "At the border\nthe river changes names\nwithout slowing down."
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "暮色里，爷爷用粉笔\n给每一只木箱编号。\n写到第八只，\n顺手画了副眼镜。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "一根针落在地上。\n全家人弯下腰，\n从各自的年代\n找回几枚硬币。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "晚风沿水入柴扉，\n豆架无人蛱蝶飞。\n隔岸一声呼小字，\n白鹅先领小儿归。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "A little snow\nin the open mailbox.\nI take it in\nwith both hands."
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "菜市场散了，\n地上有一条蜿蜒的水迹。\n我沿着它走，\n走到一朵卖剩的莲花。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "老师让我们画风。有人画斜了的树，有人画扬起的裙子。后排那个男孩，把画纸的一角折了起来。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "月亮落在水缸里。\n我舀了半瓢，\n一路小跑，\n想赶在它碎掉以前给你看。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "A cello upstairs.\nThe glass of water\nbeside my bed\nhas a very small opinion."
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "桥下钓鱼人\n把浮标涂得通红。\n那么大的一条江，\n他只看一个字的地方。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "雨停了。\n一把伞在玄关\n慢慢说完\n屋檐下没说完的话。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "客舍灯昏梦未成，\n隔窗遥听卖花声。\n披衣欲问春深浅，\n一巷杏花天已明。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "The tailor marks\nmy father's shorter shoulder.\nFor once, he lets\na stranger measure the years."
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "旧钢琴搬走以后，墙上有一块颜色浅些的长方形。每逢下午四点，阳光还是会坐到那里去。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "楼下有人试麦克风。\n一，二，三。\n梧桐树上飞走的麻雀\n恰好也是三只。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "村口那棵柿子树，\n今年只留了一颗。\n雪下得越大，\n它越像一句叮嘱。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "Closing time.\nThe museum guard walks\nthe length of a painted road."
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "我把名字写在沙滩上，\n等潮水来改。\n它只改了一笔，\n就把我和你连在一起。"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "url": "https://openai.com/",
+    "text": "夜深，我关掉台灯。\n窗玻璃上那个伏案的人\n先我一步\n去了星空。"
   }
 ]
