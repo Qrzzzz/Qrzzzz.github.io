@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import { useRouter } from "vitepress";
-import { sitePoems } from "./sitePoems.mjs";
+import { loadingScreenPoems } from "./loadingScreenPoems.mjs";
 import { createLoadingPoemPlayer } from "./loadingPoemRuntime.mjs";
 
 const emit = defineEmits<{ routeReady: [to: string, hadLoading: boolean] }>();
@@ -79,7 +79,7 @@ const start: NonNullable<typeof router.onBeforePageLoad> = async (to) => {
     await nextTick();
     if (!visible.value || pending !== to || !poemRoot.value) return;
     player?.destroy();
-    player = createLoadingPoemPlayer({ root: poemRoot.value, poems: sitePoems });
+    player = createLoadingPoemPlayer({ root: poemRoot.value, poems: loadingScreenPoems });
     player.start();
   }, 180);
   // A stalled request must never leave the reading surface covered indefinitely.
@@ -115,7 +115,7 @@ onBeforeUnmount(() => {
   <div
     v-if="visible"
     class="site-loading"
-    :data-poem-count="sitePoems.length"
+    :data-poem-count="loadingScreenPoems.length"
     role="status"
     aria-live="polite"
     aria-label="Loading"

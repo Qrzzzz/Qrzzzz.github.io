@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
 import { loadingPoems } from '../docs/.vitepress/theme/loadingPoems.mjs';
+import { loadingScreenPoems } from '../docs/.vitepress/theme/loadingScreenPoems.mjs';
 import { sitePoems } from '../docs/.vitepress/theme/sitePoems.mjs';
 import { createLoadingPoemPlayer } from '../docs/.vitepress/theme/loadingPoemRuntime.mjs';
 
-function harness({ random = () => 0, reduced = false, poems = sitePoems, ...options } = {}) {
+function harness({ random = () => 0, reduced = false, poems = loadingScreenPoems, ...options } = {}) {
   let time = 0;
   let id = 0;
   const tasks = new Map();
@@ -61,14 +62,39 @@ test('the full text stays intact until the reading interval selects another work
   h.player.destroy(); assert.equal(h.tasks.size, 0); assert.equal(h.listeners.size, 0);
 });
 
-test('every poem can be randomly chosen without repeated consecutive selections', () => {
-  for (let i = 0; i < sitePoems.length; i++) {
-    const h = harness({ random: () => (i + .5) / sitePoems.length }); h.player.start();
-    assert.equal(h.root.dataset.poemId, String(sitePoems[i].id));
+test('every loading poem can be randomly chosen without repeated consecutive selections', () => {
+  for (let i = 0; i < loadingScreenPoems.length; i++) {
+    const h = harness({ random: () => (i + .5) / loadingScreenPoems.length }); h.player.start();
+    assert.equal(h.root.dataset.poemId, String(loadingScreenPoems[i].id));
     const first = h.root.dataset.poemId;
     h.tick(34000); assert.notEqual(h.root.dataset.poemId, first);
     h.player.destroy();
   }
+});
+
+test('loading filters reviewed works and adds 50 poems independently of the site collection', () => {
+  const siteIds = new Set(sitePoems.map(poem => poem.id));
+  const loadingIds = new Set(loadingScreenPoems.map(poem => poem.id));
+  assert.equal(siteIds.size, 500);
+  assert.equal(loadingIds.size, 468);
+  assert.equal(loadingIds.size, loadingScreenPoems.length);
+  const removed = [...siteIds].filter(id => !loadingIds.has(id));
+  const additions = loadingScreenPoems.filter(poem => !siteIds.has(poem.id));
+  assert.equal(removed.length, 82);
+  assert.equal(additions.length, 50);
+  for (const id of [4, 'home-056', 'contributed-250']) {
+    assert.ok(siteIds.has(id));
+    assert.ok(!loadingIds.has(id));
+  }
+  for (const id of [6, 'home-032', 'contributed-246']) {
+    assert.ok(siteIds.has(id));
+    assert.ok(loadingIds.has(id));
+  }
+  assert.ok(additions.every(poem => poem.model === 'GPT-6.3 Astra' && poem.url === 'https://openai.com/'));
+  const uniqueTexts = new Set([...sitePoems, ...additions].map(poem =>
+    poem.text.normalize('NFKC').toLowerCase().replace(/[\p{P}\s]/gu, '')
+  ));
+  assert.equal(uniqueTexts.size, 550);
 });
 
 test('hidden tabs pause the stream and reading interval, and disposal prevents late updates', () => {
@@ -167,7 +193,7 @@ test('Next selects another complete poem and pause freezes the reading interval'
   h.player.destroy();
 });
 
-test('all surfaces share uniquely identified works with model-specific attribution', () => {
+test('site works and loading use model-specific attribution', () => {
   assert.equal(new Set(sitePoems.map(poem => poem.text)).size, sitePoems.length);
   assert.deepEqual(Object.fromEntries([...new Set(sitePoems.map(p => p.model))].map(model => [model, sitePoems.filter(p => p.model === model).length])), { 'GPT-6 Astra': 250, 'Gemini 4 Argon': 50, 'Claude Opus 4.6': 50, 'Gemini 4 Neon': 50, 'GPT-6.3 Astra': 50, 'Claude Opus 5.5': 50 });
   const imported = JSON.parse(fs.readFileSync(new URL('../docs/.vitepress/theme/contributedPoems.json', import.meta.url), 'utf8'));
@@ -176,9 +202,9 @@ test('all surfaces share uniquely identified works with model-specific attributi
   const author = { textContent: '', setAttribute(_, value) { this.href = value; } };
   const query = h.root.querySelector;
   h.root.querySelector = selector => selector.includes('author') ? author : query(selector);
-  const player = createLoadingPoemPlayer({ root: h.root, poems: sitePoems, random: () => .99 });
+  const player = createLoadingPoemPlayer({ root: h.root, poems: loadingScreenPoems, random: () => .99 });
   player.start();
-  const poem = sitePoems.find(p => String(p.id) === h.root.dataset.poemId);
+  const poem = loadingScreenPoems.find(p => String(p.id) === h.root.dataset.poemId);
   assert.equal(author.textContent, poem.model);
   assert.equal(author.href, poem.url);
   player.destroy(); h.player.destroy();

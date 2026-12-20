@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import type { Plugin } from "vite";
-import { sitePoems } from "./theme/sitePoems.mjs";
+import { loadingScreenPoems } from "./theme/loadingScreenPoems.mjs";
 
-const source = JSON.stringify(sitePoems);
+const source = JSON.stringify(loadingScreenPoems);
 export const bootPoemsPath = `/assets/loading-poems.${createHash("sha256").update(source).digest("hex").slice(0, 12)}.json`;
 
 export function bootPoems(): Plugin {

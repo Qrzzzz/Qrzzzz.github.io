@@ -20,23 +20,20 @@ metadata, public routes and VitePress navigation remain the source of truth.
 - The preserved ASCII pointer trail is a quiet secondary texture, home only.
 - Home poetry uses the shared multi-model collection, shuffled without repeats until
   the bag is exhausted. A cycle counts 60 seconds from the start of revealing, then
-  fades the whole poem before the next work. Sentence/verse layers reveal with damped traveling waves and blur; no typing or cursor remains. Both first-paint and client-navigation
-  loading overlays use the full 500-work collection from `sitePoems.mjs`, with the existing 30-second cycle and independent
-  selection state. First-paint poems load from a content-hashed, cacheable collection.
-- The 404 reading column uses that same collection in its own shuffled bag and
+  fades the whole poem before the next work. Sentence/verse layers reveal with damped
+  traveling waves and blur. Client navigation uses `loadingScreenPoems.mjs`, which
+  filters the reviewed works from `sitePoems.mjs` and appends `loadingPoemAdditions.json`.
+  Its player uses a 30-second cycle and independent selection state.
+- The 404 reading column uses the shared site collection in its own shuffled bag and
   reuses HomePoetry's 60-second player, pause, selection and Next controls.
   The error and recovery links sit left of the poetry; phones stack both in normal flow.
 - Search expands left from the fixed right edge of its icon, preserving the tabs
   and site tools to its right. Phones open a full-width row below the navbar. Random opens one note or excerpt from the generated
   Library catalog and replaces its intermediary URL so Back returns to the prior page.
-- Full document visits show the loading screen before application resources, with
-  its existing styles and theme tokens inlined from their source files. Main styles
-  load without blocking that first paint; no-JS keeps ordinary blocking styles.
-  Dismissal waits for app readiness, styles, and a painted loading frame, without a fixed minimum duration.
-  Poetry requests never block dismissal. Internal navigation keeps the 180 ms anti-flicker delay. Slow loading offers Continue reading and Retry after six seconds.
-  First-paint recovery uses native handlers, so it works without the app bundle.
-  A failed resource offers recovery immediately and releases SSR within six seconds;
-  other stalled loads release after twelve seconds.
+- Full document visits present styled content before the application starts.
+  Internal navigation shows the loading overlay after 180 ms, offers Continue reading
+  and Retry after six seconds, and dismisses the overlay after twelve seconds if the
+  destination is still pending.
 - Pause/Resume and Next remain keyboard accessible; selecting poem text pauses
   playback. Background and user pauses overlap without consuming reading time.
   Reduced motion shows full works, and no-JS retains a complete server-rendered poem.
@@ -117,6 +114,10 @@ reduced motion, responsive widths, search, history, theme and reading navigation
   sequentially: each stroke finishes before the next begins, at a consistent drawing speed. Catalog and 404 titles use the same class. Anchors, heading text, dates,
   body text remain intact; reduced motion removes transitions.
 
-Poem imports live in `contributedPoems.json`: each entry contains only `model`, `url` and `text` (JSON `\n` retains authored breaks). Use the specific model’s official announcement URL. `sitePoems.mjs` adds runtime IDs, language and form; all poetry surfaces update attribution with each selection.
+Site poem imports live in `contributedPoems.json`. Each entry contains `model`, `url`
+and `text`. Keep imported entries in order because the loading review uses their
+position-based IDs. Loading-only additions live in `loadingPoemAdditions.json`
+and use the author credit assigned in `loadingScreenPoems.mjs`. JSON `\n` retains
+authored breaks. All poetry surfaces update attribution with each selection.
 
 Home destinations retain their stagger and rotation, with both columns vertically balanced in the available page height, larger entry labels and a bottom colophon; short poems no longer stay pinned near the top above a large empty area. Loading recovery occupies its own permanently reserved bottom band: visibility transitions never resize or shift the poetry composition.

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { loadingScreenPoems } from "../../docs/.vitepress/theme/loadingScreenPoems.mjs";
 
 test("Library preloads only visible destinations and reuses them on a direct click", async ({ page }) => {
   await page.setViewportSize({ width: 1200, height: 900 });
@@ -20,7 +21,10 @@ test("Library preloads only visible destinations and reuses them on a direct cli
   expect(requests.filter(url => url.includes(filename))).toHaveLength(1);
 });
 
-test("slow article navigation shows the original full-screen poem only until ready", async ({ page }) => {
+test("slow article navigation shows a loading-only poem until the destination is ready", async ({ page }) => {
+  const poem = loadingScreenPoems.at(-1)!;
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(value => { Math.random = () => value; }, (loadingScreenPoems.length - .5) / loadingScreenPoems.length);
   await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true }));
   await page.goto('/library/');
   await expect(page.locator('.site-loading')).toHaveCount(0);
@@ -32,7 +36,10 @@ test("slow article navigation shows the original full-screen poem only until rea
     await article.evaluate(el => (el as HTMLAnchorElement).click());
     const loading = page.locator('.site-loading');
     await expect(loading).toBeVisible();
-    await expect(loading.locator('[data-poem-player]')).toBeVisible();
+    await expect(loading).toHaveAttribute('data-poem-count', String(loadingScreenPoems.length));
+    await expect(loading.locator('[data-poem-player]')).toHaveAttribute('data-poem-id', String(poem.id));
+    await expect(loading.locator('[data-poem-text]')).toHaveText(poem.text);
+    await expect(loading.locator('[data-poem-author]')).toHaveText('GPT-6.3 Astra');
     expect(await loading.evaluate(el => { const r=el.getBoundingClientRect(); return r.width===innerWidth && r.height===innerHeight; })).toBe(true);
   } finally { release(); }
   await expect(page.locator('.site-loading')).toHaveCount(0);
