@@ -60,7 +60,7 @@ test("poems wave into place, pause, and fade without deleting their text", async
   expect(box.y + box.height).toBeLessThan(viewport.height);
 });
 
-for (const model of ["Gemini 4 Neon", "GPT-6.3 Astra"]) {
+for (const model of ["Gemini 4 Neon", "GPT-6.3 Astra", "Claude Opus 5.5"]) {
   test(`${model} poems show the matching credit on home and 404`, async ({ page }) => {
     const index = sitePoems.findIndex(poem => poem.model === model);
     expect(index).toBeGreaterThanOrEqual(0);
